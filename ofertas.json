@@ -2,49 +2,76 @@
   "meta": {
     "title": "Achados na Medida",
     "subtitle": "Ofertas selecionadas e utensílios recomendados",
-    "whatsapp_group_url": "https://chat.whatsapp.com/SEU_LINK_AQUI",
+    "whatsapp_group_url": "https://chat.whatsapp.com/Cl7BjCUdFMEDrPxcy7UUlo",
     "whatsapp_banner_text": "Quer receber esses achados em tempo real? Entre no Grupo do WhatsApp",
     "ttl_hours": 48,
     "max_active_offers": 30,
-    "updated_at": "2026-12-21T02:41:35.727351+00:00"
+    "updated_at": "2026-12-21T03:18:15.413959+00:00"
   },
   "ofertas": [],
   "utensilios_fixos": [
     {
-      "id": "balanca-digital-cozinha",
-      "title": "Balança Digital de Cozinha Precisão 1g até 10kg",
-      "category": "cozinha_casa",
-      "store": "amazon",
-      "image_url": "",
-      "affiliate_url": "https://www.amazon.com.br/?tag=SEU_TAG-20",
-      "note": "Essencial para pesar farinha, sal e café com precisão."
-    },
-    {
-      "id": "termometro-culinario-digital",
-      "title": "Termômetro Culinário Digital de Espeto",
-      "category": "cozinha_casa",
-      "store": "amazon",
-      "image_url": "",
-      "affiliate_url": "https://www.amazon.com.br/?tag=SEU_TAG-20",
-      "note": "Ajuda a acertar o ponto da carne, caldas e frituras sem erro."
-    },
-    {
-      "id": "panela-de-pressao-45l",
-      "title": "Panela de Pressão Antiaderente 4,5L Fechamento Externo",
+      "id": "panela-pressao-tramontina-vancouver-ml",
+      "title": "Panela de Pressão Tramontina Vancouver Effect 4,5 L",
       "category": "cozinha_casa",
       "store": "mercadolivre",
       "image_url": "",
-      "affiliate_url": "",
-      "note": "Cole aqui seu link oficial de afiliado do Mercado Livre."
+      "affiliate_url": "https://meli.la/2vVz6hr",
+      "note": "80 kPa, a faixa mostrada no vídeo (não serve para fogão de indução)."
     },
     {
-      "id": "frigideira-ferro-fundido-24cm",
-      "title": "Frigideira de Ferro Fundido 24cm",
+      "id": "panela-pressao-tramontina-vancouver-amz",
+      "title": "Panela de Pressão Tramontina Vancouver Effect 4,5 L",
       "category": "cozinha_casa",
       "store": "amazon",
       "image_url": "",
-      "affiliate_url": "https://www.amazon.com.br/?tag=SEU_TAG-20",
-      "note": "Retém calor por mais tempo e dura a vida inteira."
+      "affiliate_url": "https://www.amazon.com.br/dp/B0CD4SCM33?tag=moleculanapan-20",
+      "note": "80 kPa, a faixa mostrada no vídeo (não serve para fogão de indução)."
+    },
+    {
+      "id": "faca-chef-tramontina-century-8-ml",
+      "title": "Faca Chef Tramontina Century 8\"",
+      "category": "cozinha_casa",
+      "store": "mercadolivre",
+      "image_url": "",
+      "affiliate_url": "https://meli.la/2T3u5jY",
+      "note": "Pra deixar a cozinha equipada no dia a dia."
+    },
+    {
+      "id": "faca-chef-tramontina-century-8-amz",
+      "title": "Faca Chef Tramontina Century 8\"",
+      "category": "cozinha_casa",
+      "store": "amazon",
+      "image_url": "",
+      "affiliate_url": "https://link.amazon/B0eiVMtl2",
+      "note": "Pra deixar a cozinha equipada no dia a dia."
+    },
+    {
+      "id": "afiador-de-facas-ml",
+      "title": "Afiador de Facas",
+      "category": "cozinha_casa",
+      "store": "mercadolivre",
+      "image_url": "",
+      "affiliate_url": "https://meli.la/2XCUWSL",
+      "note": "Mantém o fio das facas sempre pronto para o preparo."
+    },
+    {
+      "id": "afiador-de-facas-amz",
+      "title": "Afiador de Facas",
+      "category": "cozinha_casa",
+      "store": "amazon",
+      "image_url": "",
+      "affiliate_url": "https://link.amazon/B0horgf8l",
+      "note": "Mantém o fio das facas sempre pronto para o preparo."
+    },
+    {
+      "id": "frigideira-funda-tramontina-loreto-24-amz",
+      "title": "Frigideira Funda Tramontina Loreto 24 cm, 2,2 L",
+      "category": "cozinha_casa",
+      "store": "amazon",
+      "image_url": "",
+      "affiliate_url": "https://link.amazon/B01nj8dsC",
+      "note": "Boa para 1–2 cebolas sem amontoar."
     }
   ]
 }
