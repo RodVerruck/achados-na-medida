@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achados na Medida</title>
+  <meta name="description" content="Ofertas selecionadas e utensílios recomendados">
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #0f172a;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --amz-bg: #dcfce7;
+      --amz-fg: #166534;
+      --ml-bg: #fef08a;
+      --ml-fg: #854d0e;
+      --shp-bg: #ffedd5;
+      --shp-fg: #c2410c;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--accent);
+      color: #f8fafc;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    .header-updated {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .wa-banner {
+      background: #14532d;
+      color: #f0fdf4;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .wa-banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .wa-banner-text {
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #22c55e;
+      color: #052e16;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .wa-btn:hover { background: #4ade80; }
+    .main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      flex: 1;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #64748b;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+    }
+    .results-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 560px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .search-row { min-width: 260px; }
+    }
+    @media (min-width: 960px) {
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .card-img-wrap {
+      height: 190px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .card-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .img-placeholder {
+      color: #9ca3af;
+      font-size: 0.84rem;
+      text-align: center;
+      padding: 12px;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .badge-amazon { background: var(--amz-bg); color: var(--amz-fg); }
+    .badge-mercadolivre { background: var(--ml-bg); color: var(--ml-fg); }
+    .badge-shopee { background: var(--shp-bg); color: var(--shp-fg); }
+    .badge-off { background: #fee2e2; color: #b91c1c; }
+    .badge-fixed { background: #ede9fe; color: #5b21b6; }
+    .card-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-note {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .price-old {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .price-now {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #15803d;
+    }
+    .coupon-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff1f2;
+      border: 1px dashed #fda4af;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+    .coupon-code {
+      font-weight: 800;
+      color: #be123c;
+      letter-spacing: 0.03em;
+      word-break: break-all;
+    }
+    .copy-coupon-btn {
+      border: none;
+      background: #be123c;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-coupon-btn.copied {
+      background: #16a34a;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .cta-btn:hover { background: var(--primary-hover); }
+    .cta-btn.disabled {
+      background: #d1d5db;
+      color: #4b5563;
+      pointer-events: none;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      color: var(--muted);
+    }
+    .empty h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 18px 16px;
+    }
+    footer p { margin: 4px auto; max-width: 780px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title" id="siteTitle">Achados na Medida</h1>
+        <p class="brand-sub" id="siteSubtitle">Ofertas selecionadas e utensílios recomendados</p>
+      </div>
+      <span class="header-updated" id="updatedLabel"></span>
+    </div>
+    
+    <div class="wa-banner">
+      <div class="wa-banner-inner">
+        <span class="wa-banner-text">📲 Quer receber esses achados em tempo real? Entre no Grupo do WhatsApp</span>
+        <a class="wa-btn" href="https://chat.whatsapp.com/SEU_LINK_AQUI" target="_blank" rel="noopener noreferrer">Entrar no WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="controls">
+      <nav class="tabs" aria-label="Categorias">
+        <button type="button" class="tab-btn active" data-tab="ofertas">Ofertas do Dia</button>
+        <button type="button" class="tab-btn" data-tab="cozinha_casa">Cozinha &amp; Casa</button>
+        <button type="button" class="tab-btn" data-tab="tech_geral">Tech &amp; Geral</button>
+        <button type="button" class="tab-btn" data-tab="utensilios">Utensílios dos Vídeos</button>
+      </nav>
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Buscar produto...">
+        <span class="results-count" id="resultsCount"></span>
+      </div>
+    </div>
+
+    <section class="grid" id="cardsGrid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <p><strong>Transparência:</strong> alguns links desta página são links de afiliado. Se você comprar por eles, podemos receber uma pequena comissão sem custo adicional para você.</p>
+    <p>Preços, cupons e disponibilidade de estoque podem mudar a qualquer momento nas lojas parceiras.</p>
+  </footer>
+
+  <script id="storefront-data" type="application/json">{"meta": {"title": "Achados na Medida", "subtitle": "Ofertas selecionadas e utensílios recomendados", "whatsapp_group_url": "https://chat.whatsapp.com/SEU_LINK_AQUI", "whatsapp_banner_text": "Quer receber esses achados em tempo real? Entre no Grupo do WhatsApp", "ttl_hours": 48, "max_active_offers": 30, "updated_at": "2026-12-21T02:41:35.727351+00:00"}, "ofertas": [], "utensilios_fixos": [{"id": "balanca-digital-cozinha", "title": "Balança Digital de Cozinha Precisão 1g até 10kg", "category": "cozinha_casa", "store": "amazon", "image_url": "", "affiliate_url": "https://www.amazon.com.br/?tag=SEU_TAG-20", "note": "Essencial para pesar farinha, sal e café com precisão."}, {"id": "termometro-culinario-digital", "title": "Termômetro Culinário Digital de Espeto", "category": "cozinha_casa", "store": "amazon", "image_url": "", "affiliate_url": "https://www.amazon.com.br/?tag=SEU_TAG-20", "note": "Ajuda a acertar o ponto da carne, caldas e frituras sem erro."}, {"id": "panela-de-pressao-45l", "title": "Panela de Pressão Antiaderente 4,5L Fechamento Externo", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "", "affiliate_url": "", "note": "Cole aqui seu link oficial de afiliado do Mercado Livre."}, {"id": "frigideira-ferro-fundido-24cm", "title": "Frigideira de Ferro Fundido 24cm", "category": "cozinha_casa", "store": "amazon", "image_url": "", "affiliate_url": "https://www.amazon.com.br/?tag=SEU_TAG-20", "note": "Retém calor por mais tempo e dura a vida inteira."}]}</script>
+  <script>
+    const STORE_LABELS = {
+      amazon: "Amazon",
+      mercadolivre: "Mercado Livre",
+      shopee: "Shopee"
+    };
+
+    let state = {
+      tab: "ofertas",
+      query: "",
+      ofertas: [],
+      utensilios: []
+    };
+
+    function esc(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const s = String(url || "").trim();
+      if (/^https?:\/\//i.test(s)) return s;
+      return "";
+    }
+
+    function safeImg(url) {
+      const s = String(url || "").trim();
+      if (/^https?:\/\//i.test(s) || s.startsWith("img/")) return s;
+      return "";
+    }
+
+    function formatUpdated(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      return "Atualizado em " + d.toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function renderOfferCard(item, isFixed) {
+      const store = String(item.store || "amazon").toLowerCase();
+      const storeLabel = STORE_LABELS[store] || store.toUpperCase();
+      const title = esc(item.title || "Oferta selecionada");
+      const imgUrl = safeImg(item.image_url);
+      const affUrl = safeUrl(item.affiliate_url);
+      const note = esc(isFixed ? (item.note || "") : (item.summary || ""));
+      const coupon = String(item.coupon || "").trim();
+      const priceText = String(item.price_text || "").trim();
+      const oldPriceText = String(item.old_price_text || "").trim();
+      const pct = Number(item.discount_pct || 0);
+
+      const media = imgUrl
+        ? `<img src="${esc(imgUrl)}" alt="${title}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=img-placeholder>Sem imagem</div>'">`
+        : `<div class="img-placeholder">${isFixed ? "Utensílio recomendado" : "Sem imagem"}</div>`;
+
+      let priceHtml = "";
+      if (!isFixed) {
+        if (priceText) {
+          const oldPart = oldPriceText ? `<span class="price-old">De R$ ${esc(oldPriceText)}</span>` : "";
+          priceHtml = `<div class="price-box">${oldPart}<span class="price-now">R$ ${esc(priceText)}</span></div>`;
+        } else {
+          priceHtml = `<div class="price-box"><span class="card-note">Confira o preço atualizado na loja</span></div>`;
+        }
+      }
+
+      const offBadge = (!isFixed && pct > 0) ? `<span class="badge badge-off">-${pct}% OFF</span>` : "";
+      const fixedBadge = isFixed ? `<span class="badge badge-fixed">Recomendado</span>` : "";
+
+      const couponHtml = (!isFixed && coupon)
+        ? `<div class="coupon-box">
+             <span>Cupom: <span class="coupon-code">${esc(coupon)}</span></span>
+             <button type="button" class="copy-coupon-btn" data-coupon="${esc(coupon)}">Copiar cupom</button>
+           </div>`
+        : "";
+
+      const ctaHtml = affUrl
+        ? `<a class="cta-btn" href="${esc(affUrl)}" target="_blank" rel="nofollow sponsored noopener">Ver Oferta</a>`
+        : `<span class="cta-btn disabled">Link em breve</span>`;
+
+      return `
+        <article class="card">
+          <div class="card-img-wrap">${media}</div>
+          <div class="card-body">
+            <div class="badges">
+              <span class="badge badge-${esc(store)}">${esc(storeLabel)}</span>
+              ${offBadge}
+              ${fixedBadge}
+            </div>
+            <h2 class="card-title">${title}</h2>
+            ${note ? `<p class="card-note">${note}</p>` : ""}
+            ${priceHtml}
+            ${couponHtml}
+            <div class="card-footer">${ctaHtml}</div>
+          </div>
+        </article>`;
+    }
+
+    function getFilteredItems() {
+      const q = state.query.trim().toLowerCase();
+      let list = [];
+      let isFixed = false;
+
+      if (state.tab === "utensilios") {
+        list = state.utensilios;
+        isFixed = true;
+      } else if (state.tab === "cozinha_casa" || state.tab === "tech_geral") {
+        list = state.ofertas.filter((o) => String(o.category || "").toLowerCase() === state.tab);
+      } else {
+        list = state.ofertas;
+      }
+
+      if (q) {
+        list = list.filter((item) => {
+          const hay = `${item.title || ""} ${item.note || ""} ${item.summary || ""} ${item.coupon || ""} ${item.store || ""}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+      return { list, isFixed };
+    }
+
+    function render() {
+      const grid = document.getElementById("cardsGrid");
+      const countEl = document.getElementById("resultsCount");
+      const { list, isFixed } = getFilteredItems();
+
+      countEl.textContent = `${list.length} ${list.length === 1 ? "item" : "itens"}`;
+
+      if (!list.length) {
+        const msg = state.query
+          ? "Nenhum produto encontrado para essa busca."
+          : (state.tab === "utensilios"
+              ? "Nenhum utensílio fixo cadastrado ainda."
+              : "Nenhuma oferta ativa nesta categoria no momento. Volte em breve ou entre no grupo do WhatsApp!");
+        grid.innerHTML = `<div class="empty"><h2>Nada por aqui ainda</h2><p>${esc(msg)}</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((item) => renderOfferCard(item, isFixed)).join("");
+    }
+
+    function applyPayload(data) {
+      if (!data || typeof data !== "object") return;
+      const meta = data.meta || {};
+      if (meta.title) {
+        document.title = meta.title;
+        document.getElementById("siteTitle").textContent = meta.title;
+      }
+      if (meta.subtitle) {
+        document.getElementById("siteSubtitle").textContent = meta.subtitle;
+      }
+      document.getElementById("updatedLabel").textContent = formatUpdated(meta.updated_at);
+      state.ofertas = Array.isArray(data.ofertas) ? data.ofertas : [];
+      state.utensilios = Array.isArray(data.utensilios_fixos) ? data.utensilios_fixos : [];
+      render();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.query = e.target.value || "";
+      render();
+    });
+
+    document.getElementById("cardsGrid").addEventListener("click", async (e) => {
+      const btn = e.target.closest(".copy-coupon-btn");
+      if (!btn) return;
+      const code = btn.dataset.coupon || "";
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch (_) {
+        const tmp = document.createElement("textarea");
+        tmp.value = code;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        tmp.remove();
+      }
+      const original = btn.textContent;
+      btn.textContent = "Copiado!";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove("copied");
+      }, 1800);
+    });
+
+    async function bootstrap() {
+      const embedded = document.getElementById("storefront-data");
+      if (embedded && embedded.textContent) {
+        try {
+          applyPayload(JSON.parse(embedded.textContent));
+        } catch (_) {}
+      }
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const res = await fetch("./ofertas.json", { cache: "no-store" });
+          if (res.ok) {
+            applyPayload(await res.json());
+          }
+        } catch (_) {}
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "title": "Achados na Medida",
+    "subtitle": "Ofertas selecionadas e utensílios recomendados",
+    "whatsapp_group_url": "https://chat.whatsapp.com/SEU_LINK_AQUI",
+    "whatsapp_banner_text": "Quer receber esses achados em tempo real? Entre no Grupo do WhatsApp",
+    "ttl_hours": 48,
+    "max_active_offers": 30,
+    "updated_at": "2026-12-21T02:41:35.727351+00:00"
+  },
+  "ofertas": [],
+  "utensilios_fixos": [
+    {
+      "id": "balanca-digital-cozinha",
+      "title": "Balança Digital de Cozinha Precisão 1g até 10kg",
+      "category": "cozinha_casa",
+      "store": "amazon",
+      "image_url": "",
+      "affiliate_url": "https://www.amazon.com.br/?tag=SEU_TAG-20",
+      "note": "Essencial para pesar farinha, sal e café com precisão."
+    },
+    {
+      "id": "termometro-culinario-digital",
+      "title": "Termômetro Culinário Digital de Espeto",
+      "category": "cozinha_casa",
+      "store": "amazon",
+      "image_url": "",
+      "affiliate_url": "https://www.amazon.com.br/?tag=SEU_TAG-20",
+      "note": "Ajuda a acertar o ponto da carne, caldas e frituras sem erro."
+    },
+    {
+      "id": "panela-de-pressao-45l",
+      "title": "Panela de Pressão Antiaderente 4,5L Fechamento Externo",
+      "category": "cozinha_casa",
+      "store": "mercadolivre",
+      "image_url": "",
+      "affiliate_url": "",
+      "note": "Cole aqui seu link oficial de afiliado do Mercado Livre."
+    },
+    {
+      "id": "frigideira-ferro-fundido-24cm",
+      "title": "Frigideira de Ferro Fundido 24cm",
+      "category": "cozinha_casa",
+      "store": "amazon",
+      "image_url": "",
+      "affiliate_url": "https://www.amazon.com.br/?tag=SEU_TAG-20",
+      "note": "Retém calor por mais tempo e dura a vida inteira."
+    }
+  ]
+}
