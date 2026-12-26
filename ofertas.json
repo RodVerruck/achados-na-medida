@@ -12,114 +12,9 @@
     "max_active_offers": 30,
     "custom_domain": "achadosnamedida.com.br",
     "ga_measurement_id": "G-P6C4DRBYPW",
-    "updated_at": "2026-12-24T01:12:12.731286+00:00"
+    "updated_at": "2026-12-26T05:54:40.717493+00:00"
   },
   "ofertas": [
-    {
-      "id": 345,
-      "uid": "AMZ_B0H7XG2F65",
-      "title": "Extratora Portátil sem fio Philco PEX01A Bivolt Automático",
-      "store": "amazon",
-      "category": "geral",
-      "price_text": "255,00",
-      "old_price_text": "",
-      "discount_pct": 0,
-      "savings_text": "",
-      "reference_label": "",
-      "why_worth_it": "",
-      "coupon": "",
-      "voltage": "Bivolt",
-      "requires_coupon": false,
-      "summary": "",
-      "affiliate_url": "https://www.amazon.com.br/dp/B0H7XG2F65?tag=moleculanapan-20",
-      "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7XG2F65.jpg",
-      "published_at": "2026-12-24T01:12:11.656337+00:00",
-      "checked_at": "2026-12-24T01:12:11.656337+00:00"
-    },
-    {
-      "id": 187,
-      "uid": "AMZ_B0FR6N4WWH",
-      "title": "HOJE EU ESTOURO O LIMITE DO MEU CARTÃO",
-      "store": "amazon",
-      "category": "geral",
-      "price_text": "1.599,00",
-      "old_price_text": "2.299,00",
-      "discount_pct": 30,
-      "savings_text": "700,00",
-      "reference_label": "Preço de referência informado na oferta",
-      "why_worth_it": "R$ 700,00 abaixo do preço de referência anterior (R$ 2.299,00, -30%). Menor preço capturado no nosso histórico dos últimos 90 dias (2 registros).",
-      "coupon": "",
-      "voltage": "",
-      "requires_coupon": false,
-      "summary": "Invista no que você quer hoje e aproveite as facilidades para pagar depois sem complicação.",
-      "affiliate_url": "https://www.amazon.com.br/dp/B0FR6N4WWH?tag=moleculanapan-20",
-      "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FR6N4WWH.jpg",
-      "published_at": "2026-12-23T19:42:48.139432+00:00",
-      "checked_at": "2026-12-23T19:42:48.139432+00:00"
-    },
-    {
-      "id": 51,
-      "uid": "AMZ_B0H4T7T268",
-      "title": "Bundle Nintendo Switch 2 + Nintendo Switch Sports Resort + 3 Meses de Assinatura Nintendo Switch Online",
-      "store": "amazon",
-      "category": "geral",
-      "price_text": "3.599,00",
-      "old_price_text": "",
-      "discount_pct": 0,
-      "savings_text": "",
-      "reference_label": "",
-      "why_worth_it": "",
-      "coupon": "",
-      "voltage": "",
-      "requires_coupon": false,
-      "summary": "Garanta seu Nintendo Switch 2 com jogo e online inclusos para jogar sem se preocupar!",
-      "affiliate_url": "https://www.amazon.com.br/dp/B0H4T7T268?tag=moleculanapan-20",
-      "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H4T7T268.jpg",
-      "published_at": "2026-12-23T19:42:46.981964+00:00",
-      "checked_at": "2026-12-23T19:42:46.981964+00:00"
-    },
-    {
-      "id": 286,
-      "uid": "AMZ_B0CZS2LGFD",
-      "title": "Azeite de oliva extra virgem O-LIVE & Co 450ml",
-      "store": "amazon",
-      "category": "geral",
-      "price_text": "26,50",
-      "old_price_text": "",
-      "discount_pct": 0,
-      "savings_text": "",
-      "reference_label": "",
-      "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (2 registros).",
-      "coupon": "",
-      "voltage": "",
-      "requires_coupon": false,
-      "summary": "",
-      "affiliate_url": "https://www.amazon.com.br/dp/B0CZS2LGFD?tag=moleculanapan-20",
-      "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CZS2LGFD.jpg",
-      "published_at": "2026-12-23T19:42:45.960504+00:00",
-      "checked_at": "2026-12-23T19:42:45.960504+00:00"
-    },
-    {
-      "id": 150,
-      "uid": "AMZ_B0CZS2LGFD",
-      "title": "Azeite de oliva extra virgem O-LIVE & Co 450ml",
-      "store": "amazon",
-      "category": "geral",
-      "price_text": "26,50",
-      "old_price_text": "",
-      "discount_pct": 0,
-      "savings_text": "",
-      "reference_label": "",
-      "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (2 registros).",
-      "coupon": "",
-      "voltage": "",
-      "requires_coupon": false,
-      "summary": "Deixe suas receitas ainda mais saborosas e com aquele toque especial de qualidade no preparo diário.",
-      "affiliate_url": "https://www.amazon.com.br/dp/B0CZS2LGFD?tag=moleculanapan-20",
-      "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CZS2LGFD.jpg",
-      "published_at": "2026-12-23T19:23:47.027839+00:00",
-      "checked_at": "2026-12-23T19:23:47.027839+00:00"
-    },
     {
       "id": 265,
       "uid": "AMZ_B0H727BB3S",
@@ -138,8 +33,8 @@
       "summary": "Excelente reforço de conforto e praticidade para manter a casa sempre agradável (com 21% de desconto).",
       "affiliate_url": "https://www.amazon.com.br/dp/B0H727BB3S?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H727BB3S.jpg",
-      "published_at": "2026-12-23T19:23:46.444710+00:00",
-      "checked_at": "2026-12-23T19:23:46.444710+00:00"
+      "published_at": "2026-12-26T05:54:38.495626+00:00",
+      "checked_at": "2026-12-26T05:54:38.495626+00:00"
     },
     {
       "id": 258,
@@ -159,8 +54,8 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B0H7YX7WQJ?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7YX7WQJ.jpg",
-      "published_at": "2026-12-23T19:23:45.959599+00:00",
-      "checked_at": "2026-12-23T19:23:45.959599+00:00"
+      "published_at": "2026-12-26T05:54:36.721430+00:00",
+      "checked_at": "2026-12-26T05:54:36.721430+00:00"
     },
     {
       "id": 270,
@@ -180,8 +75,8 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B0GSC9H3NC?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0GSC9H3NC.jpg",
-      "published_at": "2026-12-23T19:23:45.484167+00:00",
-      "checked_at": "2026-12-23T19:23:45.484167+00:00"
+      "published_at": "2026-12-26T05:54:34.930825+00:00",
+      "checked_at": "2026-12-26T05:54:34.930825+00:00"
     },
     {
       "id": 260,
@@ -201,8 +96,29 @@
       "summary": "Boa oportunidade para trocar de celular pagando bem abaixo do valor comum (com 8% de desconto).",
       "affiliate_url": "https://www.amazon.com.br/dp/B0FRHSY74T?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FRHSY74T.jpg",
-      "published_at": "2026-12-23T19:23:44.990129+00:00",
-      "checked_at": "2026-12-23T19:23:44.990129+00:00"
+      "published_at": "2026-12-26T05:54:33.128346+00:00",
+      "checked_at": "2026-12-26T05:54:33.128346+00:00"
+    },
+    {
+      "id": 286,
+      "uid": "AMZ_B0CZS2LGFD",
+      "title": "Azeite de oliva extra virgem O-LIVE & Co 450ml",
+      "store": "amazon",
+      "category": "geral",
+      "price_text": "26,50",
+      "old_price_text": "",
+      "discount_pct": 0,
+      "savings_text": "",
+      "reference_label": "",
+      "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (2 registros).",
+      "coupon": "",
+      "voltage": "",
+      "requires_coupon": false,
+      "summary": "",
+      "affiliate_url": "https://www.amazon.com.br/dp/B0CZS2LGFD?tag=moleculanapan-20",
+      "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CZS2LGFD.jpg",
+      "published_at": "2026-12-26T05:54:31.378672+00:00",
+      "checked_at": "2026-12-26T05:54:31.378672+00:00"
     },
     {
       "id": 244,
@@ -222,8 +138,50 @@
       "summary": "Ótimo achado para garantir horas de diversão pagando bem menos.",
       "affiliate_url": "https://www.amazon.com.br/dp/B0FR6N4WWH?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FR6N4WWH.jpg",
-      "published_at": "2026-12-23T19:23:43.944685+00:00",
-      "checked_at": "2026-12-23T19:23:43.944685+00:00"
+      "published_at": "2026-12-26T05:54:29.591046+00:00",
+      "checked_at": "2026-12-26T05:54:29.591046+00:00"
+    },
+    {
+      "id": 345,
+      "uid": "AMZ_B0H7XG2F65",
+      "title": "Extratora Portátil sem fio Philco PEX01A Bivolt Automático",
+      "store": "amazon",
+      "category": "geral",
+      "price_text": "255,00",
+      "old_price_text": "",
+      "discount_pct": 0,
+      "savings_text": "",
+      "reference_label": "",
+      "why_worth_it": "",
+      "coupon": "",
+      "voltage": "Bivolt",
+      "requires_coupon": false,
+      "summary": "",
+      "affiliate_url": "https://www.amazon.com.br/dp/B0H7XG2F65?tag=moleculanapan-20",
+      "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7XG2F65.jpg",
+      "published_at": "2026-12-26T05:54:27.797886+00:00",
+      "checked_at": "2026-12-26T05:54:27.797886+00:00"
+    },
+    {
+      "id": 138,
+      "uid": "AMZ_B074JGFCZH",
+      "title": "Panela de Pressão Panelux Classic Polida 7L",
+      "store": "amazon",
+      "category": "cozinha_casa",
+      "price_text": "85,98",
+      "old_price_text": "",
+      "discount_pct": 0,
+      "savings_text": "",
+      "reference_label": "",
+      "why_worth_it": "",
+      "coupon": "",
+      "voltage": "",
+      "requires_coupon": false,
+      "summary": "Cozinhe em maior quantidade de uma só vez e ganhe muito mais praticidade no seu dia a dia na cozinha.",
+      "affiliate_url": "https://www.amazon.com.br/dp/B074JGFCZH?tag=moleculanapan-20",
+      "image_url": "",
+      "published_at": "2026-12-26T05:54:25.974520+00:00",
+      "checked_at": "2026-12-26T05:54:25.974520+00:00"
     },
     {
       "id": 271,
@@ -243,8 +201,8 @@
       "summary": "Ajuda a agilizar massas, sucos e preparos culinários sem esforço (com 20% de desconto).",
       "affiliate_url": "https://www.amazon.com.br/dp/B08C6GY6RV?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B08C6GY6RV.jpg",
-      "published_at": "2026-12-23T19:23:43.412304+00:00",
-      "checked_at": "2026-12-23T19:23:43.412304+00:00"
+      "published_at": "2026-12-26T05:54:24.057895+00:00",
+      "checked_at": "2026-12-26T05:54:24.057895+00:00"
     },
     {
       "id": 257,
@@ -264,8 +222,8 @@
       "summary": "Ideal para preparar receitas crocantes no dia a dia com menos óleo e mais rapidez.",
       "affiliate_url": "https://www.amazon.com.br/dp/B0GJ74Z1KK?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0GJ74Z1KK.jpg",
-      "published_at": "2026-12-23T19:23:42.837903+00:00",
-      "checked_at": "2026-12-23T19:23:42.837903+00:00"
+      "published_at": "2026-12-26T05:54:22.207396+00:00",
+      "checked_at": "2026-12-26T05:54:22.207396+00:00"
     },
     {
       "id": 256,
@@ -285,8 +243,8 @@
       "summary": "Excelente reforço de conforto e praticidade para manter a casa sempre agradável.",
       "affiliate_url": "https://www.amazon.com.br/dp/B0H5CSX7ZS?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H5CSX7ZS.jpg",
-      "published_at": "2026-12-23T19:23:42.367562+00:00",
-      "checked_at": "2026-12-23T19:23:42.367562+00:00"
+      "published_at": "2026-12-26T05:54:20.393531+00:00",
+      "checked_at": "2026-12-26T05:54:20.393531+00:00"
     }
   ],
   "utensilios_fixos": [
