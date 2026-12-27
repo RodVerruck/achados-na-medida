@@ -12,7 +12,7 @@
     "max_active_offers": 30,
     "custom_domain": "achadosnamedida.com.br",
     "ga_measurement_id": "G-P6C4DRBYPW",
-    "updated_at": "2026-12-27T19:10:44.470447+00:00"
+    "updated_at": "2026-12-27T19:13:31.101163+00:00"
   },
   "ofertas": [
     {
@@ -168,12 +168,12 @@
       "title": "TCL Ar Condicionado Split Inverter TCL BreezeIN AI 12000 BTU/h Quente e Frio TAC-12CHTG3",
       "store": "amazon",
       "category": "geral",
-      "price_text": "2.202,45",
+      "price_text": "2.318,37",
       "old_price_text": "2.780,93",
-      "discount_pct": 21,
-      "savings_text": "578,48",
+      "discount_pct": 17,
+      "savings_text": "462,56",
       "reference_label": "Preço de referência informado na oferta",
-      "why_worth_it": "R$ 578,48 abaixo do preço de referência anterior (R$ 2.780,93, -21%).",
+      "why_worth_it": "R$ 462,56 abaixo do preço de referência anterior (R$ 2.780,93, -17%).",
       "coupon": "",
       "voltage": "",
       "requires_coupon": false,
