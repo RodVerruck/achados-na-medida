@@ -154,30 +154,50 @@
     .hero {
       max-width: 1120px;
       width: 100%;
-      margin: 0 auto;
-      padding: 16px 16px 10px;
+      margin: 10px auto 4px;
+      padding: 0 16px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #FFFDF9 0%, #F7EFE3 100%);
+      border: 1px solid #E6DDD0;
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--terra-soft);
+      color: var(--terra);
+      border: 1px solid #FDBA74;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
     }
     .hero-title {
       font-family: "Fraunces", Georgia, serif;
-      margin: 0 0 4px;
-      font-size: clamp(1.38rem, 4.2vw, 2.05rem);
+      margin: 0 0 6px;
+      font-size: clamp(1.42rem, 4.2vw, 2.15rem);
       font-weight: 700;
-      line-height: 1.16;
+      line-height: 1.15;
       letter-spacing: -0.02em;
       color: var(--text);
     }
     .hero-sub {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text-soft);
       max-width: 680px;
     }
     .hero-meta {
-      margin-top: 6px;
+      margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 14px;
+      gap: 8px 14px;
       font-size: 0.82rem;
       color: var(--muted);
     }
@@ -195,7 +215,13 @@
       flex: 1;
     }
     .controls {
-      margin-bottom: 14px;
+      position: sticky;
+      top: 58px;
+      z-index: 25;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 8px 0 10px;
+      margin-bottom: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -205,6 +231,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+    .search-row-always {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
     }
     .tabs {
       display: flex;
@@ -414,11 +446,148 @@
       flex-direction: column;
       gap: 10px;
       box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
     .card.is-highlighted {
       border: 2px solid var(--terra);
       box-shadow: var(--shadow-md);
     }
+    .card-img-wrap img {
+      transition: transform 0.22s ease;
+    }
+    .card:hover .card-img-wrap img {
+      transform: scale(1.03);
+    }
+    .deal-hero-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFFBF5 100%);
+      border: 2px solid var(--terra);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 720px) {
+      .deal-hero-card {
+        grid-template-columns: 280px 1fr;
+        padding: 20px;
+        gap: 22px;
+        align-items: center;
+      }
+    }
+    .deal-hero-img {
+      background: #FFFFFF;
+      border: 1px solid #EFEAE2;
+      border-radius: 14px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .deal-hero-img img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .deal-hero-body {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+    .deal-hero-kicker {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 6px;
+      background: var(--terra);
+      color: #FFFFFF;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .deal-hero-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.18rem, 2.5vw, 1.48rem);
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0;
+      color: var(--text);
+    }
+    .deal-hero-why {
+      background: var(--surface-soft);
+      border-left: 3px solid var(--green);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin: 0;
+    }
+    .quick-chip {
+      border: 1px solid var(--border);
+      background: #FFFDF9;
+      color: var(--text-soft);
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .quick-chip.active {
+      background: var(--terra);
+      color: #FFFFFF;
+      border-color: var(--terra);
+    }
+    .video-ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--terra);
+      text-decoration: none;
+      margin-top: 2px;
+    }
+    .video-ref-link:hover { text-decoration: underline; }
+    .video-chips-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 4px 0 12px;
+    }
+    .verified-pill {
+      color: var(--green);
+      font-weight: 700;
+    }
+    #storefrontToast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1C1917;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 80;
+    }
+    #storefrontToast.show { opacity: 1; }
     .card-top {
       display: grid;
       grid-template-columns: 108px 1fr;
@@ -739,12 +908,15 @@
   </nav>
 
   <section class="hero" id="top">
-    <h1 class="hero-title" id="siteHeadline">Poucos achados. Descontos de verdade.</h1>
-    <p class="hero-sub" id="siteSubtitle">Comparamos preços antes de indicar. Se não valer a pena, não entra aqui.</p>
-    <div class="hero-meta">
-      <span id="updatedLabel"></span>
-      <a href="https://www.youtube.com/channel/UC6gCyRjOngVFDYHLt2j-wMA" target="_blank" rel="noopener noreferrer">@moleculanapanela no YouTube</a>
-      <a href="./sobre.html">Como verificamos preços</a>
+    <div class="hero-card">
+      <span class="hero-kicker-pill">✓ Curadoria verificada • Molécula na Panela</span>
+      <h1 class="hero-title" id="siteHeadline">Poucos achados. Descontos de verdade.</h1>
+      <p class="hero-sub" id="siteSubtitle">Comparamos preços antes de indicar. Se não valer a pena, não entra aqui.</p>
+      <div class="hero-meta">
+        <span id="updatedLabel"></span>
+        <a href="https://www.youtube.com/channel/UC6gCyRjOngVFDYHLt2j-wMA" target="_blank" rel="noopener noreferrer">@moleculanapanela no YouTube</a>
+        <a href="./sobre.html">Como verificamos preços</a>
+      </div>
     </div>
   </section>
 
@@ -757,11 +929,15 @@
           <button type="button" class="tab-btn" data-tab="utensilios">Dos vídeos</button>
         </nav>
         <button type="button" class="filter-toggle-btn" id="filterToggleBtn" aria-expanded="false" aria-controls="filtersDrawer">
-          Filtros e busca
+          Filtros
         </button>
       </div>
-      <div class="filters-drawer" id="filtersDrawer">
+      <div class="search-row-always">
         <input type="search" id="searchInput" class="search-input" placeholder="Buscar em ofertas e nos vídeos..." aria-label="Buscar produtos">
+        <button type="button" class="quick-chip" id="chipCoupon" aria-pressed="false">🎟️ Com cupom</button>
+        <button type="button" class="quick-chip" id="chipUnder100" aria-pressed="false">💰 Até R$ 100</button>
+      </div>
+      <div class="filters-drawer" id="filtersDrawer">
         <div class="filter-row-right">
           <div class="store-chips" id="storeChips" aria-label="Filtrar por loja"></div>
           <select id="sortSelect" class="sort-select" aria-label="Ordenar ofertas">
@@ -775,6 +951,7 @@
 
     <p class="search-hint" id="searchHint"></p>
     <div id="focusBannerSlot"></div>
+    <section id="dealOfDaySection" aria-label="Achado do Dia"></section>
     <section id="kitchenHighlightSection" aria-label="Achados para a sua cozinha"></section>
     <section id="mainListHeader"></section>
     <section class="grid" id="cardsGrid" aria-live="polite"></section>
@@ -799,7 +976,8 @@
     <p>Preços, cupons e disponibilidade de estoque podem mudar a qualquer momento nas lojas parceiras.</p>
   </footer>
 
-  <script id="storefront-data" type="application/json">{"meta": {"title": "Achados na Medida", "brand_kicker": "Uma curadoria do Molécula na Panela", "headline": "Poucos achados. Descontos de verdade.", "subtitle": "Comparamos preços antes de indicar. Se não valer a pena, não entra aqui.", "youtube_channel_url": "https://www.youtube.com/channel/UC6gCyRjOngVFDYHLt2j-wMA", "youtube_channel_handle": "@moleculanapanela", "whatsapp_group_url": "https://chat.whatsapp.com/Cl7BjCUdFMEDrPxcy7UUlo", "whatsapp_banner_text": "Receber novos achados pelo WhatsApp", "ttl_hours": 48, "max_active_offers": 30, "custom_domain": "achadosnamedida.com.br", "ga_measurement_id": "G-P6C4DRBYPW", "updated_at": "2026-12-27T19:13:31.101163+00:00"}, "ofertas": [{"id": 498, "uid": "AMZ_B07WGJ81VP", "title": "Pipoqueira Pop Bowl Mondial (110v)", "store": "amazon", "category": "cozinha_casa", "price_text": "173,47", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "127V", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B07WGJ81VP?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B07WGJ81VP.jpg", "published_at": "2026-12-27T01:22:33.080924+00:00", "checked_at": "2026-12-27T01:22:33.080924+00:00"}, {"id": 467, "uid": "AMZ_B0HCRDWF9C", "title": "Toshiba Smart TV QLED FHD 50\" Polegadas 50V45SS com Processador HG Inteligência Toshiba AI e Áudio Potente multicanal", "store": "amazon", "category": "cozinha_casa", "price_text": "1.899,05", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Destacado simultaneamente em 2 canais de ofertas monitorados.", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Ajuda a agilizar massas, sucos e preparos culinários sem esforço.", "affiliate_url": "https://www.amazon.com.br/dp/B0HCRDWF9C?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0HCRDWF9C.jpg", "published_at": "2026-12-27T01:21:46.477464+00:00", "checked_at": "2026-12-27T01:21:46.477464+00:00"}, {"id": 437, "uid": "AMZ_B0BTFCXSMS", "title": "Lava Louças 8 Serviços Brastemp Cinza - BLF08BS (110V)", "store": "amazon", "category": "geral", "price_text": "1.714,16", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "127V", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0BTFCXSMS?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0BTFCXSMS.jpg", "published_at": "2026-12-27T01:19:50.745872+00:00", "checked_at": "2026-12-27T01:19:50.745872+00:00"}, {"id": 443, "uid": "AMZ_B0DPB69PT2", "title": "Molho Barbecue Sabor Defumado Hellmann's Profissional 1,01kg", "store": "amazon", "category": "geral", "price_text": "15,67", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0DPB69PT2?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0DPB69PT2.jpg", "published_at": "2026-12-27T01:19:34.012578+00:00", "checked_at": "2026-12-27T01:19:34.012578+00:00"}, {"id": 503, "uid": "AMZ_B0BVZY7BM6", "title": "Pasta de Amendoim Proteica Dr. Peanut Avelã 600g Sem Açúcar", "store": "amazon", "category": "geral", "price_text": "38,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0BVZY7BM6?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0BVZY7BM6.jpg", "published_at": "2026-12-27T01:19:08.914957+00:00", "checked_at": "2026-12-27T01:19:08.914957+00:00"}, {"id": 452, "uid": "AMZ_B0CD4SCM33", "title": "Panela de Pressão Tramontina 4,5L", "store": "amazon", "category": "cozinha_casa", "price_text": "156,95", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Perfeita para equipar a cozinha com mais praticidade e durabilidade no preparo.", "affiliate_url": "https://www.amazon.com.br/dp/B0CD4SCM33?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CD4SCM33.jpg", "published_at": "2026-12-27T01:17:56.523026+00:00", "checked_at": "2026-12-27T01:17:56.523026+00:00"}, {"id": 497, "uid": "AMZ_B09LNTJ1X6", "title": "Ferro de Passar a Vapor Oster Aeroceramic Base Cerâmica 1400W", "store": "amazon", "category": "cozinha_casa", "price_text": "77,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor ou igual ao menor preço histórico checado (R$ 77,00). Menor preço capturado no histórico local (90 dias): R$ 68,49.", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B09LNTJ1X6?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B09LNTJ1X6.jpg", "published_at": "2026-12-27T01:17:46.152530+00:00", "checked_at": "2026-12-27T01:17:46.152530+00:00"}, {"id": 265, "uid": "AMZ_B0H727BB3S", "title": "TCL Ar Condicionado Split Inverter TCL BreezeIN AI 12000 BTU/h Quente e Frio TAC-12CHTG3", "store": "amazon", "category": "geral", "price_text": "2.318,37", "old_price_text": "2.780,93", "discount_pct": 17, "savings_text": "462,56", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 462,56 abaixo do preço de referência anterior (R$ 2.780,93, -17%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Excelente reforço de conforto e praticidade para manter a casa sempre agradável (com 21% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B0H727BB3S?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H727BB3S.jpg", "published_at": "2026-12-26T05:54:38.495626+00:00", "checked_at": "2026-12-26T05:54:38.495626+00:00"}, {"id": 258, "uid": "AMZ_B0H7YX7WQJ", "title": "_BARATO DO DIA!_", "store": "amazon", "category": "geral", "price_text": "3.799,05", "old_price_text": "4.066,09", "discount_pct": 7, "savings_text": "267,04", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 267,04 abaixo do preço de referência anterior (R$ 4.066,09, -7%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0H7YX7WQJ?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7YX7WQJ.jpg", "published_at": "2026-12-26T05:54:36.721430+00:00", "checked_at": "2026-12-26T05:54:36.721430+00:00"}, {"id": 270, "uid": "AMZ_B0GSC9H3NC", "title": "Geladeira Refrigerador HQ 230 Litros Duplex Defrost, Preto/Cinza HQ-230RDFS", "store": "amazon", "category": "geral", "price_text": "1.391,68", "old_price_text": "1.749,00", "discount_pct": 20, "savings_text": "357,32", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 357,32 abaixo do preço de referência anterior (R$ 1.749,00, -20%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0GSC9H3NC?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0GSC9H3NC.jpg", "published_at": "2026-12-26T05:54:34.930825+00:00", "checked_at": "2026-12-26T05:54:34.930825+00:00"}, {"id": 260, "uid": "AMZ_B0FRHSY74T", "title": "Soundbar Samsung B450F", "store": "amazon", "category": "geral", "price_text": "928,67", "old_price_text": "1.006,65", "discount_pct": 8, "savings_text": "77,98", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 77,98 abaixo do preço de referência anterior (R$ 1.006,65, -8%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Boa oportunidade para trocar de celular pagando bem abaixo do valor comum (com 8% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B0FRHSY74T?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FRHSY74T.jpg", "published_at": "2026-12-26T05:54:33.128346+00:00", "checked_at": "2026-12-26T05:54:33.128346+00:00"}, {"id": 286, "uid": "AMZ_B0CZS2LGFD", "title": "Azeite de oliva extra virgem O-LIVE & Co 450ml", "store": "amazon", "category": "geral", "price_text": "26,50", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (2 registros).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0CZS2LGFD?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CZS2LGFD.jpg", "published_at": "2026-12-26T05:54:31.378672+00:00", "checked_at": "2026-12-26T05:54:31.378672+00:00"}, {"id": 244, "uid": "AMZ_B0FR6N4WWH", "title": "Bundle Nintendo Switch + Super Mario Bros. Wonder + 3 Meses de Assinatura Nintendo Switch Online", "store": "amazon", "category": "geral", "price_text": "1.599,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (3 registros).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Ótimo achado para garantir horas de diversão pagando bem menos.", "affiliate_url": "https://www.amazon.com.br/dp/B0FR6N4WWH?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FR6N4WWH.jpg", "published_at": "2026-12-26T05:54:29.591046+00:00", "checked_at": "2026-12-26T05:54:29.591046+00:00"}, {"id": 345, "uid": "AMZ_B0H7XG2F65", "title": "Extratora Portátil sem fio Philco PEX01A Bivolt Automático", "store": "amazon", "category": "geral", "price_text": "255,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "Bivolt", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0H7XG2F65?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7XG2F65.jpg", "published_at": "2026-12-26T05:54:27.797886+00:00", "checked_at": "2026-12-26T05:54:27.797886+00:00"}, {"id": 271, "uid": "AMZ_B08C6GY6RV", "title": "MONDIAL Batedeira Prática Due, Preto, 400W, 220V - B-45-B", "store": "amazon", "category": "cozinha_casa", "price_text": "127,86", "old_price_text": "159,90", "discount_pct": 20, "savings_text": "32,04", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 32,04 abaixo do preço de referência anterior (R$ 159,90, -20%).", "coupon": "", "voltage": "220V", "requires_coupon": false, "summary": "Ajuda a agilizar massas, sucos e preparos culinários sem esforço (com 20% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B08C6GY6RV?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B08C6GY6RV.jpg", "published_at": "2026-12-26T05:54:24.057895+00:00", "checked_at": "2026-12-26T05:54:24.057895+00:00"}], "utensilios_fixos": [{"id": "panela-pressao-tramontina-vancouver-ml", "slug": "panela-pressao-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Panela de Pressão Tramontina Vancouver Effect 4,5 L", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_821083-MLA99502411020_112025-F.webp", "affiliate_url": "https://meli.la/2vVz6hr", "note": "80 kPa, a faixa mostrada no vídeo (não serve para fogão de indução)."}, {"id": "panela-pressao-tramontina-vancouver-amz", "slug": "panela-pressao-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Panela de Pressão Tramontina Vancouver Effect 4,5 L", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/81ubjq2DfxL._AC_AIweblab1392912,T4_FMavif_SF679,424_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B0CD4SCM33?tag=moleculanapan-20", "note": "80 kPa, a faixa mostrada no vídeo (não serve para fogão de indução)."}, {"id": "faca-chef-tramontina-premium-8-ml", "slug": "faca-chef-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Faca Carne/Chef Tramontina Premium 8\" (Cabo Branco)", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_617559-MLB90824151399_082025-F-faca-carne-8--chef-cabo-branco-tramontina-premium-acougueiro.webp", "affiliate_url": "https://meli.la/2T3u5jY", "note": "Pra deixar a cozinha equipada no dia a dia."}, {"id": "faca-chef-tramontina-century-8-amz", "slug": "faca-chef-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Faca Chef Tramontina Century 8\"", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/612CIm72+9L._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B00KQV7E0C?tag=moleculanapan-20", "note": "Pra deixar a cozinha equipada no dia a dia."}, {"id": "afiador-de-facas-ml", "slug": "afiador-de-facas", "video_slug": "", "video_title": "", "video_url": "", "title": "Afiador de Facas", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_963398-MLA118290926506_102026-F.webp", "affiliate_url": "https://meli.la/2XCUWSL", "note": "Mantém o fio das facas sempre pronto para o preparo."}, {"id": "afiador-de-facas-amz", "slug": "afiador-de-facas", "video_slug": "", "video_title": "", "video_url": "", "title": "Afiador de Facas", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/7193mHHMGPL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B076JKXCPZ?tag=moleculanapan-20", "note": "Mantém o fio das facas sempre pronto para o preparo."}, {"id": "frigideira-funda-tramontina-loreto-24-amz", "slug": "frigideira-tramontina-loreto", "video_slug": "", "video_title": "", "video_url": "", "title": "Frigideira Funda Tramontina Loreto 24 cm, 2,2 L", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81-I2CkTkvL._AC_SL1500_.jpg", "affiliate_url": "https://www.amazon.com.br/dp/B09Y7GM4KY?tag=moleculanapan-20", "note": "Boa para 1–2 cebolas sem amontoar."}]}</script>
+  <div id="storefrontToast" role="status" aria-live="polite"></div>
+  <script id="storefront-data" type="application/json">{"meta": {"title": "Achados na Medida", "brand_kicker": "Uma curadoria do Molécula na Panela", "headline": "Poucos achados. Descontos de verdade.", "subtitle": "Comparamos preços antes de indicar. Se não valer a pena, não entra aqui.", "youtube_channel_url": "https://www.youtube.com/channel/UC6gCyRjOngVFDYHLt2j-wMA", "youtube_channel_handle": "@moleculanapanela", "whatsapp_group_url": "https://chat.whatsapp.com/Cl7BjCUdFMEDrPxcy7UUlo", "whatsapp_banner_text": "Receber novos achados pelo WhatsApp", "ttl_hours": 48, "max_active_offers": 30, "custom_domain": "achadosnamedida.com.br", "ga_measurement_id": "G-P6C4DRBYPW", "updated_at": "2026-12-27T19:27:41.770741+00:00"}, "ofertas": [{"id": 498, "uid": "AMZ_B07WGJ81VP", "title": "Pipoqueira Pop Bowl Mondial (110v)", "store": "amazon", "category": "cozinha_casa", "price_text": "173,47", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "127V", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B07WGJ81VP?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B07WGJ81VP.jpg", "is_featured": true, "published_at": "2026-12-27T01:22:33.080924+00:00", "checked_at": "2026-12-27T01:22:33.080924+00:00"}, {"id": 467, "uid": "AMZ_B0HCRDWF9C", "title": "Toshiba Smart TV QLED FHD 50\" Polegadas 50V45SS com Processador HG Inteligência Toshiba AI e Áudio Potente multicanal", "store": "amazon", "category": "cozinha_casa", "price_text": "1.899,05", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Destacado simultaneamente em 2 canais de ofertas monitorados.", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Ajuda a agilizar massas, sucos e preparos culinários sem esforço.", "affiliate_url": "https://www.amazon.com.br/dp/B0HCRDWF9C?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0HCRDWF9C.jpg", "is_featured": true, "published_at": "2026-12-27T01:21:46.477464+00:00", "checked_at": "2026-12-27T01:21:46.477464+00:00"}, {"id": 437, "uid": "AMZ_B0BTFCXSMS", "title": "Lava Louças 8 Serviços Brastemp Cinza - BLF08BS (110V)", "store": "amazon", "category": "geral", "price_text": "1.714,16", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "127V", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0BTFCXSMS?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0BTFCXSMS.jpg", "is_featured": false, "published_at": "2026-12-27T01:19:50.745872+00:00", "checked_at": "2026-12-27T01:19:50.745872+00:00"}, {"id": 443, "uid": "AMZ_B0DPB69PT2", "title": "Molho Barbecue Sabor Defumado Hellmann's Profissional 1,01kg", "store": "amazon", "category": "geral", "price_text": "15,67", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0DPB69PT2?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0DPB69PT2.jpg", "is_featured": false, "published_at": "2026-12-27T01:19:34.012578+00:00", "checked_at": "2026-12-27T01:19:34.012578+00:00"}, {"id": 503, "uid": "AMZ_B0BVZY7BM6", "title": "Pasta de Amendoim Proteica Dr. Peanut Avelã 600g Sem Açúcar", "store": "amazon", "category": "geral", "price_text": "38,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0BVZY7BM6?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0BVZY7BM6.jpg", "is_featured": false, "published_at": "2026-12-27T01:19:08.914957+00:00", "checked_at": "2026-12-27T01:19:08.914957+00:00"}, {"id": 452, "uid": "AMZ_B0CD4SCM33", "title": "Panela de Pressão Tramontina 4,5L", "store": "amazon", "category": "cozinha_casa", "price_text": "156,95", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Perfeita para equipar a cozinha com mais praticidade e durabilidade no preparo.", "affiliate_url": "https://www.amazon.com.br/dp/B0CD4SCM33?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CD4SCM33.jpg", "is_featured": true, "published_at": "2026-12-27T01:17:56.523026+00:00", "checked_at": "2026-12-27T01:17:56.523026+00:00"}, {"id": 497, "uid": "AMZ_B09LNTJ1X6", "title": "Ferro de Passar a Vapor Oster Aeroceramic Base Cerâmica 1400W", "store": "amazon", "category": "cozinha_casa", "price_text": "77,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor ou igual ao menor preço histórico checado (R$ 77,00). Menor preço capturado no histórico local (90 dias): R$ 68,49.", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B09LNTJ1X6?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B09LNTJ1X6.jpg", "is_featured": true, "published_at": "2026-12-27T01:17:46.152530+00:00", "checked_at": "2026-12-27T01:17:46.152530+00:00"}, {"id": 265, "uid": "AMZ_B0H727BB3S", "title": "TCL Ar Condicionado Split Inverter TCL BreezeIN AI 12000 BTU/h Quente e Frio TAC-12CHTG3", "store": "amazon", "category": "geral", "price_text": "2.318,37", "old_price_text": "2.780,93", "discount_pct": 17, "savings_text": "462,56", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 462,56 abaixo do preço de referência anterior (R$ 2.780,93, -17%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Excelente reforço de conforto e praticidade para manter a casa sempre agradável (com 21% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B0H727BB3S?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H727BB3S.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:38.495626+00:00", "checked_at": "2026-12-26T05:54:38.495626+00:00"}, {"id": 258, "uid": "AMZ_B0H7YX7WQJ", "title": "_BARATO DO DIA!_", "store": "amazon", "category": "geral", "price_text": "3.799,05", "old_price_text": "4.066,09", "discount_pct": 7, "savings_text": "267,04", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 267,04 abaixo do preço de referência anterior (R$ 4.066,09, -7%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0H7YX7WQJ?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7YX7WQJ.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:36.721430+00:00", "checked_at": "2026-12-26T05:54:36.721430+00:00"}, {"id": 270, "uid": "AMZ_B0GSC9H3NC", "title": "Geladeira Refrigerador HQ 230 Litros Duplex Defrost, Preto/Cinza HQ-230RDFS", "store": "amazon", "category": "geral", "price_text": "1.391,68", "old_price_text": "1.749,00", "discount_pct": 20, "savings_text": "357,32", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 357,32 abaixo do preço de referência anterior (R$ 1.749,00, -20%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0GSC9H3NC?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0GSC9H3NC.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:34.930825+00:00", "checked_at": "2026-12-26T05:54:34.930825+00:00"}, {"id": 260, "uid": "AMZ_B0FRHSY74T", "title": "Soundbar Samsung B450F", "store": "amazon", "category": "geral", "price_text": "928,67", "old_price_text": "1.006,65", "discount_pct": 8, "savings_text": "77,98", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 77,98 abaixo do preço de referência anterior (R$ 1.006,65, -8%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Boa oportunidade para trocar de celular pagando bem abaixo do valor comum (com 8% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B0FRHSY74T?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FRHSY74T.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:33.128346+00:00", "checked_at": "2026-12-26T05:54:33.128346+00:00"}, {"id": 286, "uid": "AMZ_B0CZS2LGFD", "title": "Azeite de oliva extra virgem O-LIVE & Co 450ml", "store": "amazon", "category": "geral", "price_text": "26,50", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (2 registros).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0CZS2LGFD?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CZS2LGFD.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:31.378672+00:00", "checked_at": "2026-12-26T05:54:31.378672+00:00"}, {"id": 244, "uid": "AMZ_B0FR6N4WWH", "title": "Bundle Nintendo Switch + Super Mario Bros. Wonder + 3 Meses de Assinatura Nintendo Switch Online", "store": "amazon", "category": "geral", "price_text": "1.599,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (3 registros).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Ótimo achado para garantir horas de diversão pagando bem menos.", "affiliate_url": "https://www.amazon.com.br/dp/B0FR6N4WWH?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FR6N4WWH.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:29.591046+00:00", "checked_at": "2026-12-26T05:54:29.591046+00:00"}, {"id": 345, "uid": "AMZ_B0H7XG2F65", "title": "Extratora Portátil sem fio Philco PEX01A Bivolt Automático", "store": "amazon", "category": "geral", "price_text": "255,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "Bivolt", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0H7XG2F65?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7XG2F65.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:27.797886+00:00", "checked_at": "2026-12-26T05:54:27.797886+00:00"}, {"id": 271, "uid": "AMZ_B08C6GY6RV", "title": "MONDIAL Batedeira Prática Due, Preto, 400W, 220V - B-45-B", "store": "amazon", "category": "cozinha_casa", "price_text": "127,86", "old_price_text": "159,90", "discount_pct": 20, "savings_text": "32,04", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 32,04 abaixo do preço de referência anterior (R$ 159,90, -20%).", "coupon": "", "voltage": "220V", "requires_coupon": false, "summary": "Ajuda a agilizar massas, sucos e preparos culinários sem esforço (com 20% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B08C6GY6RV?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B08C6GY6RV.jpg", "is_featured": true, "published_at": "2026-12-26T05:54:24.057895+00:00", "checked_at": "2026-12-26T05:54:24.057895+00:00"}], "utensilios_fixos": [{"id": "panela-pressao-tramontina-vancouver-ml", "slug": "panela-pressao-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Panela de Pressão Tramontina Vancouver Effect 4,5 L", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_821083-MLA99502411020_112025-F.webp", "affiliate_url": "https://meli.la/2vVz6hr", "note": "80 kPa, a faixa mostrada no vídeo (não serve para fogão de indução)."}, {"id": "panela-pressao-tramontina-vancouver-amz", "slug": "panela-pressao-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Panela de Pressão Tramontina Vancouver Effect 4,5 L", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/81ubjq2DfxL._AC_AIweblab1392912,T4_FMavif_SF679,424_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B0CD4SCM33?tag=moleculanapan-20", "note": "80 kPa, a faixa mostrada no vídeo (não serve para fogão de indução)."}, {"id": "faca-chef-tramontina-premium-8-ml", "slug": "faca-chef-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Faca Carne/Chef Tramontina Premium 8\" (Cabo Branco)", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_617559-MLB90824151399_082025-F-faca-carne-8--chef-cabo-branco-tramontina-premium-acougueiro.webp", "affiliate_url": "https://meli.la/2T3u5jY", "note": "Pra deixar a cozinha equipada no dia a dia."}, {"id": "faca-chef-tramontina-century-8-amz", "slug": "faca-chef-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Faca Chef Tramontina Century 8\"", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/612CIm72+9L._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B00KQV7E0C?tag=moleculanapan-20", "note": "Pra deixar a cozinha equipada no dia a dia."}, {"id": "afiador-de-facas-ml", "slug": "afiador-de-facas", "video_slug": "", "video_title": "", "video_url": "", "title": "Afiador de Facas", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_963398-MLA118290926506_102026-F.webp", "affiliate_url": "https://meli.la/2XCUWSL", "note": "Mantém o fio das facas sempre pronto para o preparo."}, {"id": "afiador-de-facas-amz", "slug": "afiador-de-facas", "video_slug": "", "video_title": "", "video_url": "", "title": "Afiador de Facas", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/7193mHHMGPL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B076JKXCPZ?tag=moleculanapan-20", "note": "Mantém o fio das facas sempre pronto para o preparo."}, {"id": "frigideira-funda-tramontina-loreto-24-amz", "slug": "frigideira-tramontina-loreto", "video_slug": "", "video_title": "", "video_url": "", "title": "Frigideira Funda Tramontina Loreto 24 cm, 2,2 L", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81-I2CkTkvL._AC_SL1500_.jpg", "affiliate_url": "https://www.amazon.com.br/dp/B09Y7GM4KY?tag=moleculanapan-20", "note": "Boa para 1–2 cebolas sem amontoar."}]}</script>
   <script>
     const STORE_LABELS = {
       amazon: "Amazon",
@@ -822,12 +1000,23 @@
       store: "all",
       sort: "recent",
       query: "",
+      onlyCoupon: false,
+      maxPrice: null,
       focusItem: "",
       focusVideo: "",
       ofertas: [],
       utensilios: [],
       updatedAt: ""
     };
+
+    function showStorefrontToast(msg) {
+      const el = document.getElementById("storefrontToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__sfToastTimer);
+      window.__sfToastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
 
     let seenItems = new Set();
     let viewObserver = null;
@@ -913,6 +1102,20 @@
       });
     }
 
+    function formatRelativeChecked(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      const diffMs = Date.now() - d.getTime();
+      if (diffMs < 0) return formatCheckedDate(iso);
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 60) return mins <= 1 ? "Checado agora" : `Checado há ${mins} min`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return `Checado há ${hours}h`;
+      if (hours < 48) return "Checado ontem";
+      return formatCheckedDate(iso);
+    }
+
     function buildPriceBlock(item) {
       const priceText = String(item.price_text || "").trim();
       if (!priceText) {
@@ -983,7 +1186,7 @@
       const pct = (curVal && oldVal && oldVal > curVal && Number(item.discount_pct || 0) > 0)
         ? Number(item.discount_pct)
         : 0;
-      const checkedLabel = formatCheckedDate(item.checked_at || item.published_at);
+      const checkedLabel = formatRelativeChecked(item.checked_at || item.published_at);
       const whyText = esc(item.why_worth_it || "");
       const itemId = esc(item.uid || item.id || "");
       const fetchPrio = eager ? ' fetchpriority="high"' : "";
@@ -1007,9 +1210,14 @@
              <p>${whyText}</p>
            </details>`
         : "";
+      const effectiveCtaLabel = coupon ? `Copiar cupom e ${ctaLabel.toLowerCase()}` : ctaLabel;
+      const couponAttr = coupon ? ` data-auto-coupon="${esc(coupon)}"` : "";
       const ctaHtml = affUrl
-        ? `<a class="cta-btn" href="${esc(affUrl)}" target="_blank" rel="nofollow sponsored noopener" data-item-id="${itemId}" data-store="${esc(store)}" data-title="${title}" data-section="${esc(sectionName)}" data-price="${curVal || 0}">${esc(ctaLabel)}</a>`
+        ? `<a class="cta-btn" href="${esc(affUrl)}" target="_blank" rel="nofollow sponsored noopener" data-item-id="${itemId}" data-store="${esc(store)}" data-title="${title}" data-section="${esc(sectionName)}" data-price="${curVal || 0}"${couponAttr}>${esc(effectiveCtaLabel)}</a>`
         : `<span class="cta-btn disabled">Link em breve</span>`;
+      const footerLeft = (whyText || pct > 0)
+        ? `<span class="verified-pill">✓ Preço verificado</span>`
+        : `<span>Loja oficial</span>`;
 
       return `
         <article class="card" data-track-item="${itemId}" data-track-title="${title}" data-track-store="${esc(store)}" data-track-section="${esc(sectionName)}" data-track-price="${curVal || 0}" data-track-discount="${pct}">
@@ -1033,9 +1241,76 @@
           <div class="card-footer">
             ${ctaHtml}
             <div class="card-actions-row">
-              <span>Loja oficial</span>
+              ${footerLeft}
               ${affUrl ? `<button type="button" class="share-btn" data-title="${title}" data-url="${esc(affUrl)}">Compartilhar</button>` : ""}
             </div>
+          </div>
+        </article>`;
+    }
+
+    function pickDealOfDay(offers) {
+      if (!offers || !offers.length) return null;
+      const featured = offers.filter((o) => Boolean(o.is_featured));
+      if (featured.length) {
+        return [...featured].sort((a, b) => Number(b.discount_pct || 0) - Number(a.discount_pct || 0))[0];
+      }
+      const withDiscount = offers.filter((o) => Number(o.discount_pct || 0) > 0);
+      if (!withDiscount.length) return null;
+      return [...withDiscount].sort((a, b) => {
+        const diffPct = Number(b.discount_pct || 0) - Number(a.discount_pct || 0);
+        if (diffPct !== 0) return diffPct;
+        const savA = (parseBrl(a.old_price_text) || 0) - (parseBrl(a.price_text) || 0);
+        const savB = (parseBrl(b.old_price_text) || 0) - (parseBrl(b.price_text) || 0);
+        return savB - savA;
+      })[0];
+    }
+
+    function renderDealOfDayCard(item) {
+      const store = String(item.store || "amazon").toLowerCase();
+      const storeLabel = STORE_LABELS[store] || store.toUpperCase();
+      const ctaLabel = STORE_CTAS[store] || `Ver oferta em ${storeLabel}`;
+      const title = esc(item.title || "Oferta selecionada");
+      const imgUrl = safeImg(item.image_url);
+      const affUrl = safeUrl(item.affiliate_url);
+      const coupon = String(item.coupon || "").trim();
+      const curVal = parseBrl(item.price_text);
+      const oldVal = parseBrl(item.old_price_text);
+      const pct = (curVal && oldVal && oldVal > curVal && Number(item.discount_pct || 0) > 0)
+        ? Number(item.discount_pct)
+        : 0;
+      const checkedLabel = formatRelativeChecked(item.checked_at || item.published_at);
+      const whyText = esc(item.why_worth_it || item.summary || "");
+      const itemId = esc(item.uid || item.id || "");
+      const media = imgUrl
+        ? `<img src="${esc(imgUrl)}" alt="${title}" width="260" height="260" loading="eager" fetchpriority="high" decoding="async">`
+        : `<div class="img-placeholder">Sem imagem</div>`;
+      const offBadge = pct > 0 ? `<span class="badge badge-off">-${pct}%</span>` : "";
+      const couponHtml = coupon
+        ? `<div class="coupon-box">
+             <span>Cupom: <span class="coupon-code">${esc(coupon)}</span></span>
+             <button type="button" class="copy-coupon-btn" data-coupon="${esc(coupon)}">Copiar</button>
+           </div>`
+        : "";
+      const effectiveCtaLabel = coupon ? `Copiar cupom e ${ctaLabel.toLowerCase()}` : ctaLabel;
+      const couponAttr = coupon ? ` data-auto-coupon="${esc(coupon)}"` : "";
+      const ctaHtml = affUrl
+        ? `<a class="cta-btn" href="${esc(affUrl)}" target="_blank" rel="nofollow sponsored noopener" data-item-id="${itemId}" data-store="${esc(store)}" data-title="${title}" data-section="achado_do_dia" data-price="${curVal || 0}"${couponAttr}>${esc(effectiveCtaLabel)}</a>`
+        : `<span class="cta-btn disabled">Link em breve</span>`;
+      return `
+        <article class="deal-hero-card" data-track-item="${itemId}" data-track-title="${title}" data-track-store="${esc(store)}" data-track-section="achado_do_dia" data-track-price="${curVal || 0}" data-track-discount="${pct}">
+          <div class="deal-hero-img">${media}</div>
+          <div class="deal-hero-body">
+            <span class="deal-hero-kicker">🔥 Achado do Dia</span>
+            <div class="badges">
+              ${offBadge}
+              <span class="badge badge-${esc(store)}">${esc(storeLabel)}</span>
+              ${checkedLabel ? `<span class="checked-at">${esc(checkedLabel)}</span>` : ""}
+            </div>
+            <h2 class="deal-hero-title">${title}</h2>
+            ${whyText ? `<p class="deal-hero-why">${whyText}</p>` : ""}
+            ${buildPriceBlock(item)}
+            ${couponHtml}
+            ${ctaHtml}
           </div>
         </article>`;
     }
@@ -1064,6 +1339,9 @@
 
       const shareUrl = `${window.location.origin}${window.location.pathname}?item=${encodeURIComponent(grp.slug || "")}`;
       const cls = highlighted ? "card is-highlighted" : "card";
+      const videoLinkHtml = (grp.video_title && safeUrl(grp.video_url))
+        ? `<a class="video-ref-link" href="${esc(safeUrl(grp.video_url))}" target="_blank" rel="noopener noreferrer">🎬 No vídeo: ${esc(grp.video_title)}</a>`
+        : (grp.video_title ? `<span class="video-ref-link">🎬 No vídeo: ${esc(grp.video_title)}</span>` : "");
 
       return `
         <article class="${cls}" id="item-${slug}" data-track-item="${slug}" data-track-title="${title}" data-track-store="${esc((grp.links[0] || {}).store || "amazon")}" data-track-section="${esc(sectionName)}" data-track-price="0" data-track-discount="0">
@@ -1076,6 +1354,7 @@
               </div>
               <h3 class="card-title">${title}</h3>
               ${note ? `<p class="card-note">${note}</p>` : ""}
+              ${videoLinkHtml}
             </div>
           </div>
           <div class="card-footer">
@@ -1178,22 +1457,41 @@
       document.querySelectorAll("[data-track-item]").forEach((el) => viewObserver.observe(el));
     }
 
+    function applyOfferQuickFilters(list) {
+      return list.filter((o) => {
+        if (state.onlyCoupon && !String(o.coupon || "").trim()) return false;
+        if (state.maxPrice !== null) {
+          const val = parseBrl(o.price_text);
+          if (!val || val > state.maxPrice) return false;
+        }
+        return true;
+      });
+    }
+
     function render() {
       const q = state.query.trim().toLowerCase();
       const searchHint = document.getElementById("searchHint");
       const focusBanner = document.getElementById("focusBannerSlot");
+      const dealSec = document.getElementById("dealOfDaySection");
       const kitchenSec = document.getElementById("kitchenHighlightSection");
       const mainHeader = document.getElementById("mainListHeader");
       const grid = document.getElementById("cardsGrid");
+      const chipCoupon = document.getElementById("chipCoupon");
+      const chipUnder100 = document.getElementById("chipUnder100");
+      if (chipCoupon) chipCoupon.style.display = state.tab === "utensilios" ? "none" : "";
+      if (chipUnder100) chipUnder100.style.display = state.tab === "utensilios" ? "none" : "";
 
       focusBanner.innerHTML = "";
+      if (dealSec) dealSec.innerHTML = "";
       kitchenSec.innerHTML = "";
       mainHeader.innerHTML = "";
 
       // Busca GLOBAL por padrão em todas as ofertas + utensílios dos vídeos
       if (q) {
-        const matchedOffers = state.ofertas.filter((o) => matchesQuery(o, q));
-        const matchedUtensilsRaw = state.utensilios.filter((u) => matchesQuery(u, q));
+        const matchedOffers = applyOfferQuickFilters(state.ofertas.filter((o) => matchesQuery(o, q)));
+        const matchedUtensilsRaw = (state.onlyCoupon || state.maxPrice !== null)
+          ? []
+          : state.utensilios.filter((u) => matchesQuery(u, q));
         const allForStoreCount = [...matchedOffers, ...matchedUtensilsRaw];
         renderStoreChips(allForStoreCount);
 
@@ -1228,6 +1526,12 @@
         let rawList = state.store === "all"
           ? state.utensilios
           : state.utensilios.filter((u) => u.store === state.store);
+        const videoMap = new Map();
+        rawList.forEach((u) => {
+          if (u.video_slug && !videoMap.has(u.video_slug)) {
+            videoMap.set(u.video_slug, u.video_title || u.video_slug);
+          }
+        });
         if (state.focusVideo) {
           const videoMatches = rawList.filter((u) => u.video_slug === state.focusVideo);
           if (videoMatches.length) rawList = videoMatches;
@@ -1248,7 +1552,20 @@
             });
           }
         }
-        mainHeader.innerHTML = `<div class="section-header first"><h2 class="section-title">Utensílios recomendados nos vídeos</h2><span class="section-sub">${groups.length} itens</span></div>`;
+        let videoChipsHtml = "";
+        if (videoMap.size >= 2) {
+          videoChipsHtml = `<div class="video-chips-row"><button type="button" class="store-chip${!state.focusVideo ? " active" : ""}" data-video-filter="">Todos os vídeos</button>`
+            + Array.from(videoMap.entries()).map(([slug, vTitle]) =>
+              `<button type="button" class="store-chip${state.focusVideo === slug ? " active" : ""}" data-video-filter="${esc(slug)}">🎬 ${esc(vTitle)}</button>`
+            ).join("") + `</div>`;
+        }
+        mainHeader.innerHTML = `<div class="section-header first"><h2 class="section-title">Utensílios recomendados nos vídeos</h2><span class="section-sub">${groups.length} itens</span></div>${videoChipsHtml}`;
+        mainHeader.querySelectorAll("[data-video-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.focusVideo = btn.dataset.videoFilter || "";
+            render();
+          });
+        });
         grid.innerHTML = groups.length
           ? groups.map((grp, idx) => renderFixedGroupCard(grp, "utensilio_video", grp.slug === state.focusItem, idx === 0)).join("")
           : `<div class="empty"><h3>Nenhum utensílio cadastrado</h3><p>Em breve novos itens recomendados nos vídeos.</p></div>`;
@@ -1257,35 +1574,43 @@
       }
 
       // Abas Ofertas / Cozinha
-      const baseOffers = state.tab === "cozinha_casa"
-        ? state.ofertas.filter((o) => String(o.category || "").toLowerCase() === "cozinha_casa")
-        : state.ofertas;
+      const baseOffers = applyOfferQuickFilters(
+        state.tab === "cozinha_casa"
+          ? state.ofertas.filter((o) => String(o.category || "").toLowerCase() === "cozinha_casa")
+          : state.ofertas
+      );
 
       renderStoreChips(baseOffers);
       let visibleOffers = sortOffers(
         state.store === "all" ? baseOffers : baseOffers.filter((o) => o.store === state.store)
       );
 
-      // Na Home ("ofertas" sem filtro), primeira seção = "Achados para a sua cozinha" (2-3 itens)
-      if (state.tab === "ofertas" && state.store === "all" && visibleOffers.length > 0) {
+      // Na Home ("ofertas" sem filtro), destaca "Achado do Dia" + "Achados para a sua cozinha"
+      if (state.tab === "ofertas" && state.store === "all" && !state.onlyCoupon && state.maxPrice === null && visibleOffers.length > 0) {
+        const dealOfDay = pickDealOfDay(visibleOffers);
+        if (dealOfDay && dealSec) {
+          dealSec.innerHTML = renderDealOfDayCard(dealOfDay);
+          visibleOffers = visibleOffers.filter((o) => o.id !== dealOfDay.id);
+        }
+
         const kitchenOffers = [...visibleOffers]
           .filter((o) => String(o.category || "").toLowerCase() === "cozinha_casa")
           .sort((a, b) => Number(b.discount_pct || 0) - Number(a.discount_pct || 0))
           .slice(0, 3);
 
         const highlightIds = new Set(kitchenOffers.map((o) => o.id));
-        const kitchenCards = kitchenOffers.map((o, idx) => renderOfferCard(o, "destaque_cozinha", idx === 0));
+        const kitchenCards = kitchenOffers.map((o, idx) => renderOfferCard(o, "destaque_cozinha", !dealOfDay && idx === 0));
 
         if (kitchenCards.length < 2 && state.utensilios.length > 0) {
           const extraUtensils = groupUtensilios(state.utensilios).slice(0, 3 - kitchenCards.length);
           extraUtensils.forEach((grp, idx) => {
-            kitchenCards.push(renderFixedGroupCard(grp, "destaque_cozinha_video", false, kitchenCards.length === 0 && idx === 0));
+            kitchenCards.push(renderFixedGroupCard(grp, "destaque_cozinha_video", false, !dealOfDay && kitchenCards.length === 0 && idx === 0));
           });
         }
 
         if (kitchenCards.length > 0) {
           kitchenSec.innerHTML = `
-            <div class="section-header first">
+            <div class="section-header${dealOfDay ? "" : " first"}">
               <h2 class="section-title">Achados para a sua cozinha</h2>
               <span class="section-sub">Seleção do canal</span>
             </div>
@@ -1308,7 +1633,7 @@
       }
 
       grid.innerHTML = visibleOffers.length
-        ? visibleOffers.map((item, idx) => renderOfferCard(item, "oferta", !kitchenSec.innerHTML && idx === 0)).join("")
+        ? visibleOffers.map((item, idx) => renderOfferCard(item, "oferta", !kitchenSec.innerHTML && !(dealSec && dealSec.innerHTML) && idx === 0)).join("")
         : `<div class="empty"><h3>Nenhuma oferta ativa aqui agora</h3><p>Confira a aba Dos vídeos ou volte mais tarde.</p></div>`;
       attachViewObserver();
     }
@@ -1379,6 +1704,21 @@
       render();
     });
 
+    document.getElementById("chipCoupon").addEventListener("click", (e) => {
+      state.onlyCoupon = !state.onlyCoupon;
+      e.currentTarget.classList.toggle("active", state.onlyCoupon);
+      e.currentTarget.setAttribute("aria-pressed", state.onlyCoupon ? "true" : "false");
+      render();
+    });
+
+    document.getElementById("chipUnder100").addEventListener("click", (e) => {
+      state.maxPrice = state.maxPrice === 100 ? null : 100;
+      const on = state.maxPrice === 100;
+      e.currentTarget.classList.toggle("active", on);
+      e.currentTarget.setAttribute("aria-pressed", on ? "true" : "false");
+      render();
+    });
+
     let searchTimer = null;
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.query = e.target.value || "";
@@ -1421,6 +1761,12 @@
     document.querySelector(".main").addEventListener("click", async (e) => {
       const ctaLink = e.target.closest("a.cta-btn");
       if (ctaLink) {
+        const autoCoupon = ctaLink.dataset.autoCoupon || "";
+        if (autoCoupon) {
+          copyText(autoCoupon);
+          trackEvent("copy_coupon", { coupon_code: autoCoupon, source: "cta_auto" });
+          showStorefrontToast(`Cupom ${autoCoupon} copiado!`);
+        }
         trackEvent("click_offer", {
           item_id: ctaLink.dataset.itemId || "",
           store: ctaLink.dataset.store || "desconhecida",

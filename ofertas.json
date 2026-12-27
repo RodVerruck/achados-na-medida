@@ -12,7 +12,7 @@
     "max_active_offers": 30,
     "custom_domain": "achadosnamedida.com.br",
     "ga_measurement_id": "G-P6C4DRBYPW",
-    "updated_at": "2026-12-27T19:13:31.101163+00:00"
+    "updated_at": "2026-12-27T19:27:41.770741+00:00"
   },
   "ofertas": [
     {
@@ -33,6 +33,7 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B07WGJ81VP?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B07WGJ81VP.jpg",
+      "is_featured": true,
       "published_at": "2026-12-27T01:22:33.080924+00:00",
       "checked_at": "2026-12-27T01:22:33.080924+00:00"
     },
@@ -54,6 +55,7 @@
       "summary": "Ajuda a agilizar massas, sucos e preparos culinários sem esforço.",
       "affiliate_url": "https://www.amazon.com.br/dp/B0HCRDWF9C?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0HCRDWF9C.jpg",
+      "is_featured": true,
       "published_at": "2026-12-27T01:21:46.477464+00:00",
       "checked_at": "2026-12-27T01:21:46.477464+00:00"
     },
@@ -75,6 +77,7 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B0BTFCXSMS?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0BTFCXSMS.jpg",
+      "is_featured": false,
       "published_at": "2026-12-27T01:19:50.745872+00:00",
       "checked_at": "2026-12-27T01:19:50.745872+00:00"
     },
@@ -96,6 +99,7 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B0DPB69PT2?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0DPB69PT2.jpg",
+      "is_featured": false,
       "published_at": "2026-12-27T01:19:34.012578+00:00",
       "checked_at": "2026-12-27T01:19:34.012578+00:00"
     },
@@ -117,6 +121,7 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B0BVZY7BM6?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0BVZY7BM6.jpg",
+      "is_featured": false,
       "published_at": "2026-12-27T01:19:08.914957+00:00",
       "checked_at": "2026-12-27T01:19:08.914957+00:00"
     },
@@ -138,6 +143,7 @@
       "summary": "Perfeita para equipar a cozinha com mais praticidade e durabilidade no preparo.",
       "affiliate_url": "https://www.amazon.com.br/dp/B0CD4SCM33?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CD4SCM33.jpg",
+      "is_featured": true,
       "published_at": "2026-12-27T01:17:56.523026+00:00",
       "checked_at": "2026-12-27T01:17:56.523026+00:00"
     },
@@ -159,6 +165,7 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B09LNTJ1X6?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B09LNTJ1X6.jpg",
+      "is_featured": true,
       "published_at": "2026-12-27T01:17:46.152530+00:00",
       "checked_at": "2026-12-27T01:17:46.152530+00:00"
     },
@@ -180,6 +187,7 @@
       "summary": "Excelente reforço de conforto e praticidade para manter a casa sempre agradável (com 21% de desconto).",
       "affiliate_url": "https://www.amazon.com.br/dp/B0H727BB3S?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H727BB3S.jpg",
+      "is_featured": false,
       "published_at": "2026-12-26T05:54:38.495626+00:00",
       "checked_at": "2026-12-26T05:54:38.495626+00:00"
     },
@@ -201,6 +209,7 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B0H7YX7WQJ?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7YX7WQJ.jpg",
+      "is_featured": false,
       "published_at": "2026-12-26T05:54:36.721430+00:00",
       "checked_at": "2026-12-26T05:54:36.721430+00:00"
     },
@@ -222,6 +231,7 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B0GSC9H3NC?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0GSC9H3NC.jpg",
+      "is_featured": false,
       "published_at": "2026-12-26T05:54:34.930825+00:00",
       "checked_at": "2026-12-26T05:54:34.930825+00:00"
     },
@@ -243,6 +253,7 @@
       "summary": "Boa oportunidade para trocar de celular pagando bem abaixo do valor comum (com 8% de desconto).",
       "affiliate_url": "https://www.amazon.com.br/dp/B0FRHSY74T?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FRHSY74T.jpg",
+      "is_featured": false,
       "published_at": "2026-12-26T05:54:33.128346+00:00",
       "checked_at": "2026-12-26T05:54:33.128346+00:00"
     },
@@ -264,6 +275,7 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B0CZS2LGFD?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CZS2LGFD.jpg",
+      "is_featured": false,
       "published_at": "2026-12-26T05:54:31.378672+00:00",
       "checked_at": "2026-12-26T05:54:31.378672+00:00"
     },
@@ -285,6 +297,7 @@
       "summary": "Ótimo achado para garantir horas de diversão pagando bem menos.",
       "affiliate_url": "https://www.amazon.com.br/dp/B0FR6N4WWH?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FR6N4WWH.jpg",
+      "is_featured": false,
       "published_at": "2026-12-26T05:54:29.591046+00:00",
       "checked_at": "2026-12-26T05:54:29.591046+00:00"
     },
@@ -306,6 +319,7 @@
       "summary": "",
       "affiliate_url": "https://www.amazon.com.br/dp/B0H7XG2F65?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7XG2F65.jpg",
+      "is_featured": false,
       "published_at": "2026-12-26T05:54:27.797886+00:00",
       "checked_at": "2026-12-26T05:54:27.797886+00:00"
     },
@@ -327,6 +341,7 @@
       "summary": "Ajuda a agilizar massas, sucos e preparos culinários sem esforço (com 20% de desconto).",
       "affiliate_url": "https://www.amazon.com.br/dp/B08C6GY6RV?tag=moleculanapan-20",
       "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B08C6GY6RV.jpg",
+      "is_featured": true,
       "published_at": "2026-12-26T05:54:24.057895+00:00",
       "checked_at": "2026-12-26T05:54:24.057895+00:00"
     }
