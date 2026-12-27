@@ -31,9 +31,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF7F2;
+      --bg: #FBF9F4;
       --surface: #FFFFFF;
-      --surface-soft: #F3EFE7;
+      --surface-soft: #F7F5F0;
       --text: #1C1917;
       --text-soft: #44403C;
       --muted: #6B6560;
@@ -55,13 +55,13 @@
       --shadow-md: 0 10px 26px rgba(28, 25, 23, 0.08);
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; }
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 16px;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.48;
+      line-height: 1.45;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -70,16 +70,16 @@
     .site-nav {
       position: sticky;
       top: 0;
-      z-index: 35;
-      background: rgba(250, 247, 242, 0.96);
-      backdrop-filter: blur(8px);
+      z-index: 40;
+      background: rgba(251, 249, 244, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 16px;
-      min-height: 58px;
+      padding: 8px 16px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -88,27 +88,27 @@
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
     .brand-link {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       text-decoration: none;
       color: inherit;
       min-width: 0;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: var(--terra);
       color: #FFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 1rem;
       flex-shrink: 0;
     }
     .brand-text {
@@ -118,69 +118,141 @@
     }
     .brand-title {
       font-family: "Fraunces", Georgia, serif;
-      font-size: 1.12rem;
+      font-size: 1.05rem;
       font-weight: 700;
       line-height: 1.1;
       letter-spacing: -0.02em;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .brand-kicker {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--terra);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .nav-quick-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    @media (min-width: 780px) {
+      .nav-quick-links {
+        display: flex;
+      }
+    }
+    .nav-tab-link {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .nav-tab-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .nav-tab-link.active {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nav-search-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    @media (min-width: 780px) {
+      .nav-search-btn { display: none; }
+    }
     .nav-wa-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 40px;
+      gap: 6px;
+      min-height: 38px;
       padding: 6px 13px;
       border-radius: 999px;
-      border: 1.5px solid var(--green);
-      color: var(--green);
-      background: transparent;
-      font-size: 0.85rem;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 0.82rem;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(20, 83, 45, 0.22);
+      transition: background 0.14s ease;
     }
     .nav-wa-link:hover {
-      background: var(--green-soft);
+      background: var(--green-hover);
+    }
+    .wa-label-desktop { display: none; }
+    .wa-label-mobile { display: inline; }
+    @media (min-width: 640px) {
+      .wa-label-desktop { display: inline; }
+      .wa-label-mobile { display: none; }
+    }
+    @media (max-width: 480px) {
+      .brand-kicker { display: none; }
     }
     .hero {
       max-width: 1120px;
       width: 100%;
-      margin: 10px auto 4px;
+      margin: 8px auto 2px;
       padding: 0 16px;
     }
     .hero-card {
       background: linear-gradient(135deg, #FFFDF9 0%, #F7EFE3 100%);
       border: 1px solid #E6DDD0;
-      border-radius: 20px;
-      padding: 18px 20px;
+      border-radius: 16px;
+      padding: 12px 16px;
       box-shadow: var(--shadow-sm);
+    }
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
     }
     .hero-kicker-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: var(--terra-soft);
       color: var(--terra);
       border: 1px solid #FDBA74;
       border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.75rem;
+      padding: 2px 9px;
+      font-size: 0.72rem;
       font-weight: 800;
-      margin-bottom: 8px;
     }
     .hero-title {
       font-family: "Fraunces", Georgia, serif;
-      margin: 0 0 6px;
-      font-size: clamp(1.42rem, 4.2vw, 2.15rem);
+      margin: 0 0 3px;
+      font-size: clamp(1.22rem, 3.2vw, 1.72rem);
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.02em;
@@ -188,17 +260,17 @@
     }
     .hero-sub {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 0.88rem;
       color: var(--text-soft);
       max-width: 680px;
     }
     .hero-meta {
-      margin-top: 10px;
+      margin-top: 6px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 14px;
-      font-size: 0.82rem;
+      gap: 4px 12px;
+      font-size: 0.78rem;
       color: var(--muted);
     }
     .hero-meta a {
@@ -215,13 +287,8 @@
       flex: 1;
     }
     .controls {
-      position: sticky;
-      top: 58px;
-      z-index: 25;
-      background: rgba(250, 247, 242, 0.94);
-      backdrop-filter: blur(8px);
-      padding: 8px 0 10px;
-      margin-bottom: 12px;
+      padding: 6px 0 10px;
+      margin-bottom: 8px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -251,11 +318,11 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      min-height: 44px;
-      padding: 8px 13px;
+      min-height: 40px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -266,73 +333,34 @@
       color: #FFFFFF;
       border-color: var(--green);
     }
-    .filter-toggle-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      min-height: 44px;
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .filter-toggle-btn[aria-expanded="true"] {
-      border-color: var(--text);
-      background: var(--surface-soft);
-    }
-    .filters-drawer {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-    .filters-drawer.open {
-      display: flex;
-    }
-    @media (min-width: 780px) {
-      .filter-toggle-btn { display: none; }
-      .filters-drawer {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        padding: 10px 14px;
-      }
-    }
     .search-input {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 14px;
+      flex: 1 1 200px;
+      min-width: 0;
+      min-height: 40px;
+      padding: 8px 13px;
       border: 1px solid var(--border);
       border-radius: 11px;
-      background: var(--bg);
+      background: var(--surface);
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15px;
       color: var(--text);
       outline: none;
     }
     @media (min-width: 780px) {
-      .search-input { width: 280px; }
+      .search-input { flex: 0 1 270px; }
     }
     .search-input:focus {
       border-color: var(--green);
-      background: #FFFFFF;
       box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
     }
-    .filter-row-right {
+    .store-filter-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+    .store-filter-row.is-hidden {
+      display: none;
     }
     .store-chips {
       display: flex;
@@ -341,13 +369,13 @@
     }
     .store-chip {
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text-soft);
-      min-height: 38px;
-      padding: 6px 12px;
+      min-height: 36px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -358,19 +386,20 @@
       border-color: var(--text);
     }
     .sort-select {
-      min-height: 40px;
+      margin-left: auto;
+      min-height: 38px;
       padding: 6px 10px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: var(--bg);
+      background: var(--surface);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--text);
     }
     .search-hint {
-      margin: 0 0 12px;
-      font-size: 0.9rem;
+      margin: 0 0 10px;
+      font-size: 0.88rem;
       color: var(--muted);
       display: none;
     }
@@ -385,28 +414,40 @@
     .section-header.first { margin-top: 4px; }
     .section-title {
       font-family: "Fraunces", Georgia, serif;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
       margin: 0;
       color: var(--text);
     }
     .section-sub {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
       white-space: nowrap;
     }
+    .section-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--green);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      white-space: nowrap;
+    }
+    .section-link-btn:hover { text-decoration: underline; }
     .focus-banner {
       background: var(--terra-soft);
       border: 1.5px solid #FDBA74;
       border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     .focus-banner button {
       border: none;
@@ -414,7 +455,7 @@
       color: #FFF;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       min-height: 36px;
       padding: 6px 12px;
       border-radius: 8px;
@@ -422,18 +463,50 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
     @media (min-width: 640px) {
       .grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
       }
     }
     @media (min-width: 980px) {
       .grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+    .utensils-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 12px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .utensils-carousel .card {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+    }
+    @media (min-width: 640px) {
+      .utensils-carousel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow-x: visible;
+        scroll-snap-type: none;
+        gap: 16px;
+      }
+      .utensils-carousel .card {
+        flex: none;
+      }
+    }
+    @media (min-width: 980px) {
+      .utensils-carousel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
       }
     }
@@ -441,12 +514,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      height: 100%;
+      min-width: 0;
       box-shadow: var(--shadow-sm);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    @media (min-width: 640px) {
+      .card {
+        padding: 14px;
+        gap: 10px;
+      }
     }
     .card:hover {
       transform: translateY(-2px);
@@ -465,41 +546,52 @@
     .deal-hero-card {
       background: linear-gradient(135deg, #FFFFFF 0%, #FFFBF5 100%);
       border: 2px solid var(--terra);
-      border-radius: 20px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 14px;
       box-shadow: var(--shadow-md);
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 22px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
     @media (min-width: 720px) {
       .deal-hero-card {
-        grid-template-columns: 280px 1fr;
-        padding: 20px;
+        grid-template-columns: 310px 1fr;
+        padding: 18px 20px;
         gap: 22px;
         align-items: center;
       }
     }
     .deal-hero-img {
-      background: #FFFFFF;
+      position: relative;
+      background: var(--surface-soft);
       border: 1px solid #EFEAE2;
       border-radius: 14px;
-      height: 210px;
+      aspect-ratio: 4 / 3;
+      min-height: 200px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
+      overflow: hidden;
+    }
+    @media (min-width: 720px) {
+      .deal-hero-img {
+        min-height: 240px;
+      }
     }
     .deal-hero-img img {
       max-width: 100%;
       max-height: 100%;
+      width: auto;
+      height: auto;
       object-fit: contain;
+      mix-blend-mode: multiply;
     }
     .deal-hero-body {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       min-width: 0;
     }
     .deal-hero-kicker {
@@ -509,15 +601,15 @@
       gap: 6px;
       background: var(--terra);
       color: #FFFFFF;
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.02em;
     }
     .deal-hero-title {
       font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.18rem, 2.5vw, 1.48rem);
+      font-size: clamp(1.12rem, 2.5vw, 1.44rem);
       font-weight: 700;
       line-height: 1.22;
       margin: 0;
@@ -528,7 +620,7 @@
       border-left: 3px solid var(--green);
       border-radius: 8px;
       padding: 8px 12px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-soft);
       margin: 0;
     }
@@ -536,11 +628,11 @@
       border: 1px solid var(--border);
       background: #FFFDF9;
       color: var(--text-soft);
-      min-height: 38px;
-      padding: 6px 12px;
+      min-height: 36px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -554,7 +646,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--terra);
       text-decoration: none;
@@ -570,6 +662,108 @@
     .verified-pill {
       color: var(--green);
       font-weight: 700;
+    }
+    .card-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+    .card-meta-line .badge {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+    }
+    .social-proof {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .social-proof .star {
+      color: #D97706;
+    }
+    .card-share-fab {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(28, 25, 23, 0.1);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .card-share-fab:hover {
+      background: #FFFFFF;
+      color: var(--green);
+    }
+    .badge-off-corner {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      background: var(--terra);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(180, 59, 11, 0.25);
+    }
+    .wa-mid-banner {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+      border: 1.5px solid #86EFAC;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 4px 0;
+    }
+    .wa-mid-banner h3 {
+      font-family: "Fraunces", Georgia, serif;
+      margin: 0 0 3px;
+      font-size: 1.08rem;
+      color: var(--green);
+    }
+    .wa-mid-banner p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+    .wa-mid-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(20, 83, 45, 0.2);
+    }
+    .wa-mid-btn:hover {
+      background: var(--green-hover);
     }
     #storefrontToast {
       position: fixed;
@@ -589,66 +783,60 @@
     }
     #storefrontToast.show { opacity: 1; }
     .card-top {
-      display: grid;
-      grid-template-columns: 108px 1fr;
-      gap: 12px;
-      align-items: start;
-    }
-    @media (min-width: 640px) {
-      .card-top {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
     }
     .card-img-wrap {
       position: relative;
-      width: 108px;
-      height: 108px;
-      background: #FFFFFF;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-soft);
       border: 1px solid #EFEAE2;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 10px;
       overflow: hidden;
       flex-shrink: 0;
     }
     @media (min-width: 640px) {
       .card-img-wrap {
-        width: 100%;
-        height: 196px;
-        padding: 14px;
+        aspect-ratio: 4 / 3;
+        padding: 12px;
       }
     }
     .card-img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
+      mix-blend-mode: multiply;
     }
     .img-placeholder {
       color: #A8A29E;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-align: center;
     }
     .card-info {
       display: flex;
       flex-direction: column;
       gap: 5px;
+      flex: 1;
       min-width: 0;
     }
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
       align-items: center;
     }
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       letter-spacing: 0.01em;
     }
@@ -659,67 +847,91 @@
     .badge-off { background: var(--terra); color: #FFFFFF; }
     .card-title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.28;
       color: var(--text);
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    @media (min-width: 640px) {
+      .card-title {
+        font-size: 0.98rem;
+        line-height: 1.32;
+      }
+    }
     .card-note {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.78rem;
       color: var(--text-soft);
-      line-height: 1.38;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .card-note {
+        font-size: 0.86rem;
+      }
     }
     .price-box {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      margin-top: 2px;
+      margin-top: auto;
+      padding-top: 4px;
     }
     .price-ref {
-      font-size: 0.84rem;
+      font-size: 0.74rem;
       color: var(--muted);
+    }
+    @media (min-width: 640px) {
+      .price-ref { font-size: 0.82rem; }
     }
     .price-ref s {
       color: #78716C;
     }
     .price-now {
-      font-size: 1.68rem;
+      font-size: 1.22rem;
       font-weight: 800;
       line-height: 1.1;
       color: var(--green);
       letter-spacing: -0.025em;
     }
+    @media (min-width: 640px) {
+      .price-now { font-size: 1.56rem; }
+    }
     .savings-pill {
       display: inline-block;
       align-self: flex-start;
       margin-top: 2px;
-      font-size: 0.8rem;
+      font-size: 0.7rem;
       font-weight: 800;
       color: var(--terra);
       background: var(--terra-soft);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
     }
+    @media (min-width: 640px) {
+      .savings-pill { font-size: 0.78rem; padding: 2px 8px; }
+    }
     .checked-at {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-top: 2px;
     }
     .coupon-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       background: #FFF1F2;
       border: 1px dashed #F43F5E;
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.88rem;
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 0.78rem;
     }
     .coupon-code {
       font-weight: 800;
@@ -730,12 +942,12 @@
       border: none;
       background: #9F1239;
       color: #FFFFFF;
-      min-height: 36px;
+      min-height: 30px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 4px 9px;
+      border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -743,9 +955,12 @@
     .why-details {
       background: var(--surface-soft);
       border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.88rem;
+      padding: 6px 9px;
+      font-size: 0.78rem;
       color: var(--text-soft);
+    }
+    @media (min-width: 640px) {
+      .why-details { font-size: 0.85rem; padding: 8px 11px; }
     }
     .why-details summary {
       cursor: pointer;
@@ -762,29 +977,38 @@
     }
     .why-details p {
       margin: 6px 0 0;
-      line-height: 1.42;
+      line-height: 1.4;
     }
     .card-footer {
       margin-top: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .cta-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: 50px;
-      padding: 12px 16px;
-      border-radius: 12px;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 10px;
       background: var(--green-cta);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 1rem;
+      font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: -0.01em;
+      text-align: center;
       transition: background 0.14s ease;
+    }
+    @media (min-width: 640px) {
+      .cta-btn {
+        min-height: 46px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 0.94rem;
+      }
     }
     .cta-btn:hover { background: var(--green-hover); }
     .cta-btn.cta-secondary {
@@ -794,26 +1018,6 @@
       background: #E7E5E4;
       color: #78716C;
       pointer-events: none;
-    }
-    .card-actions-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .share-btn {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-soft);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      min-height: 34px;
-      border-radius: 8px;
-      cursor: pointer;
     }
     .empty {
       grid-column: 1 / -1;
@@ -903,13 +1107,28 @@
           </span>
         </a>
       </div>
-      <a class="nav-wa-link" href="https://chat.whatsapp.com/Cl7BjCUdFMEDrPxcy7UUlo" target="_blank" rel="noopener noreferrer" data-wa-loc="header" aria-label="Entrar no grupo do WhatsApp">WhatsApp</a>
+      <div class="nav-quick-links" aria-label="Navegação rápida">
+        <button type="button" class="nav-tab-link active" data-nav-tab="ofertas">Ofertas</button>
+        <button type="button" class="nav-tab-link" data-nav-tab="cozinha_casa">Cozinha</button>
+        <button type="button" class="nav-tab-link" data-nav-tab="utensilios">Dos vídeos</button>
+      </div>
+      <div class="nav-right">
+        <button type="button" class="nav-search-btn" id="navSearchFocusBtn" aria-label="Buscar ofertas">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <a class="nav-wa-link" href="https://chat.whatsapp.com/Cl7BjCUdFMEDrPxcy7UUlo" target="_blank" rel="noopener noreferrer" data-wa-loc="header" aria-label="Alertas no WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.94.55 3.76 1.52 5.3L2 22l4.84-1.48A9.97 9.97 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.13c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.83-.11-.43-.14-.98-.32-1.69-.63-2.97-1.29-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.58.84 2.04.91 2.19.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.63.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.12.08.7-.16 1.38z"/></svg><span class="wa-label-desktop">🔔 Alertas no WhatsApp</span><span class="wa-label-mobile">🔔 Alertas</span></a>
+      </div>
     </div>
   </nav>
 
   <section class="hero" id="top">
     <div class="hero-card">
-      <span class="hero-kicker-pill">✓ Curadoria verificada • Molécula na Panela</span>
+      <div class="hero-top-row">
+        <span class="hero-kicker-pill">✓ Curadoria verificada • Molécula na Panela</span>
+      </div>
       <h1 class="hero-title" id="siteHeadline">Poucos achados. Descontos de verdade.</h1>
       <p class="hero-sub" id="siteSubtitle">Comparamos preços antes de indicar. Se não valer a pena, não entra aqui.</p>
       <div class="hero-meta">
@@ -928,30 +1147,26 @@
           <button type="button" class="tab-btn" data-tab="cozinha_casa">Cozinha</button>
           <button type="button" class="tab-btn" data-tab="utensilios">Dos vídeos</button>
         </nav>
-        <button type="button" class="filter-toggle-btn" id="filterToggleBtn" aria-expanded="false" aria-controls="filtersDrawer">
-          Filtros
-        </button>
       </div>
       <div class="search-row-always">
         <input type="search" id="searchInput" class="search-input" placeholder="Buscar em ofertas e nos vídeos..." aria-label="Buscar produtos">
         <button type="button" class="quick-chip" id="chipCoupon" aria-pressed="false">🎟️ Com cupom</button>
         <button type="button" class="quick-chip" id="chipUnder100" aria-pressed="false">💰 Até R$ 100</button>
+        <select id="sortSelect" class="sort-select" aria-label="Ordenar ofertas">
+          <option value="recent">Mais recentes</option>
+          <option value="discount">Maior desconto</option>
+          <option value="price_asc">Menor preço</option>
+        </select>
       </div>
-      <div class="filters-drawer" id="filtersDrawer">
-        <div class="filter-row-right">
-          <div class="store-chips" id="storeChips" aria-label="Filtrar por loja"></div>
-          <select id="sortSelect" class="sort-select" aria-label="Ordenar ofertas">
-            <option value="recent">Mais recentes</option>
-            <option value="discount">Maior desconto</option>
-            <option value="price_asc">Menor preço</option>
-          </select>
-        </div>
+      <div class="store-filter-row is-hidden" id="storeFilterRow">
+        <div class="store-chips" id="storeChips" aria-label="Filtrar por loja"></div>
       </div>
     </div>
 
     <p class="search-hint" id="searchHint"></p>
     <div id="focusBannerSlot"></div>
     <section id="dealOfDaySection" aria-label="Achado do Dia"></section>
+    <section id="videoUtensilsSection" aria-label="Utensílios dos vídeos do canal"></section>
     <section id="kitchenHighlightSection" aria-label="Achados para a sua cozinha"></section>
     <section id="mainListHeader"></section>
     <section class="grid" id="cardsGrid" aria-live="polite"></section>
@@ -977,7 +1192,7 @@
   </footer>
 
   <div id="storefrontToast" role="status" aria-live="polite"></div>
-  <script id="storefront-data" type="application/json">{"meta": {"title": "Achados na Medida", "brand_kicker": "Uma curadoria do Molécula na Panela", "headline": "Poucos achados. Descontos de verdade.", "subtitle": "Comparamos preços antes de indicar. Se não valer a pena, não entra aqui.", "youtube_channel_url": "https://www.youtube.com/channel/UC6gCyRjOngVFDYHLt2j-wMA", "youtube_channel_handle": "@moleculanapanela", "whatsapp_group_url": "https://chat.whatsapp.com/Cl7BjCUdFMEDrPxcy7UUlo", "whatsapp_banner_text": "Receber novos achados pelo WhatsApp", "ttl_hours": 48, "max_active_offers": 30, "custom_domain": "achadosnamedida.com.br", "ga_measurement_id": "G-P6C4DRBYPW", "updated_at": "2026-12-27T19:27:41.770741+00:00"}, "ofertas": [{"id": 498, "uid": "AMZ_B07WGJ81VP", "title": "Pipoqueira Pop Bowl Mondial (110v)", "store": "amazon", "category": "cozinha_casa", "price_text": "173,47", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "127V", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B07WGJ81VP?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B07WGJ81VP.jpg", "is_featured": true, "published_at": "2026-12-27T01:22:33.080924+00:00", "checked_at": "2026-12-27T01:22:33.080924+00:00"}, {"id": 467, "uid": "AMZ_B0HCRDWF9C", "title": "Toshiba Smart TV QLED FHD 50\" Polegadas 50V45SS com Processador HG Inteligência Toshiba AI e Áudio Potente multicanal", "store": "amazon", "category": "cozinha_casa", "price_text": "1.899,05", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Destacado simultaneamente em 2 canais de ofertas monitorados.", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Ajuda a agilizar massas, sucos e preparos culinários sem esforço.", "affiliate_url": "https://www.amazon.com.br/dp/B0HCRDWF9C?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0HCRDWF9C.jpg", "is_featured": true, "published_at": "2026-12-27T01:21:46.477464+00:00", "checked_at": "2026-12-27T01:21:46.477464+00:00"}, {"id": 437, "uid": "AMZ_B0BTFCXSMS", "title": "Lava Louças 8 Serviços Brastemp Cinza - BLF08BS (110V)", "store": "amazon", "category": "geral", "price_text": "1.714,16", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "127V", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0BTFCXSMS?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0BTFCXSMS.jpg", "is_featured": false, "published_at": "2026-12-27T01:19:50.745872+00:00", "checked_at": "2026-12-27T01:19:50.745872+00:00"}, {"id": 443, "uid": "AMZ_B0DPB69PT2", "title": "Molho Barbecue Sabor Defumado Hellmann's Profissional 1,01kg", "store": "amazon", "category": "geral", "price_text": "15,67", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0DPB69PT2?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0DPB69PT2.jpg", "is_featured": false, "published_at": "2026-12-27T01:19:34.012578+00:00", "checked_at": "2026-12-27T01:19:34.012578+00:00"}, {"id": 503, "uid": "AMZ_B0BVZY7BM6", "title": "Pasta de Amendoim Proteica Dr. Peanut Avelã 600g Sem Açúcar", "store": "amazon", "category": "geral", "price_text": "38,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0BVZY7BM6?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0BVZY7BM6.jpg", "is_featured": false, "published_at": "2026-12-27T01:19:08.914957+00:00", "checked_at": "2026-12-27T01:19:08.914957+00:00"}, {"id": 452, "uid": "AMZ_B0CD4SCM33", "title": "Panela de Pressão Tramontina 4,5L", "store": "amazon", "category": "cozinha_casa", "price_text": "156,95", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Perfeita para equipar a cozinha com mais praticidade e durabilidade no preparo.", "affiliate_url": "https://www.amazon.com.br/dp/B0CD4SCM33?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CD4SCM33.jpg", "is_featured": true, "published_at": "2026-12-27T01:17:56.523026+00:00", "checked_at": "2026-12-27T01:17:56.523026+00:00"}, {"id": 497, "uid": "AMZ_B09LNTJ1X6", "title": "Ferro de Passar a Vapor Oster Aeroceramic Base Cerâmica 1400W", "store": "amazon", "category": "cozinha_casa", "price_text": "77,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor ou igual ao menor preço histórico checado (R$ 77,00). Menor preço capturado no histórico local (90 dias): R$ 68,49.", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B09LNTJ1X6?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B09LNTJ1X6.jpg", "is_featured": true, "published_at": "2026-12-27T01:17:46.152530+00:00", "checked_at": "2026-12-27T01:17:46.152530+00:00"}, {"id": 265, "uid": "AMZ_B0H727BB3S", "title": "TCL Ar Condicionado Split Inverter TCL BreezeIN AI 12000 BTU/h Quente e Frio TAC-12CHTG3", "store": "amazon", "category": "geral", "price_text": "2.318,37", "old_price_text": "2.780,93", "discount_pct": 17, "savings_text": "462,56", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 462,56 abaixo do preço de referência anterior (R$ 2.780,93, -17%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Excelente reforço de conforto e praticidade para manter a casa sempre agradável (com 21% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B0H727BB3S?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H727BB3S.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:38.495626+00:00", "checked_at": "2026-12-26T05:54:38.495626+00:00"}, {"id": 258, "uid": "AMZ_B0H7YX7WQJ", "title": "_BARATO DO DIA!_", "store": "amazon", "category": "geral", "price_text": "3.799,05", "old_price_text": "4.066,09", "discount_pct": 7, "savings_text": "267,04", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 267,04 abaixo do preço de referência anterior (R$ 4.066,09, -7%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0H7YX7WQJ?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7YX7WQJ.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:36.721430+00:00", "checked_at": "2026-12-26T05:54:36.721430+00:00"}, {"id": 270, "uid": "AMZ_B0GSC9H3NC", "title": "Geladeira Refrigerador HQ 230 Litros Duplex Defrost, Preto/Cinza HQ-230RDFS", "store": "amazon", "category": "geral", "price_text": "1.391,68", "old_price_text": "1.749,00", "discount_pct": 20, "savings_text": "357,32", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 357,32 abaixo do preço de referência anterior (R$ 1.749,00, -20%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0GSC9H3NC?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0GSC9H3NC.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:34.930825+00:00", "checked_at": "2026-12-26T05:54:34.930825+00:00"}, {"id": 260, "uid": "AMZ_B0FRHSY74T", "title": "Soundbar Samsung B450F", "store": "amazon", "category": "geral", "price_text": "928,67", "old_price_text": "1.006,65", "discount_pct": 8, "savings_text": "77,98", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 77,98 abaixo do preço de referência anterior (R$ 1.006,65, -8%).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Boa oportunidade para trocar de celular pagando bem abaixo do valor comum (com 8% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B0FRHSY74T?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FRHSY74T.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:33.128346+00:00", "checked_at": "2026-12-26T05:54:33.128346+00:00"}, {"id": 286, "uid": "AMZ_B0CZS2LGFD", "title": "Azeite de oliva extra virgem O-LIVE & Co 450ml", "store": "amazon", "category": "geral", "price_text": "26,50", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (2 registros).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0CZS2LGFD?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CZS2LGFD.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:31.378672+00:00", "checked_at": "2026-12-26T05:54:31.378672+00:00"}, {"id": 244, "uid": "AMZ_B0FR6N4WWH", "title": "Bundle Nintendo Switch + Super Mario Bros. Wonder + 3 Meses de Assinatura Nintendo Switch Online", "store": "amazon", "category": "geral", "price_text": "1.599,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (3 registros).", "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Ótimo achado para garantir horas de diversão pagando bem menos.", "affiliate_url": "https://www.amazon.com.br/dp/B0FR6N4WWH?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FR6N4WWH.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:29.591046+00:00", "checked_at": "2026-12-26T05:54:29.591046+00:00"}, {"id": 345, "uid": "AMZ_B0H7XG2F65", "title": "Extratora Portátil sem fio Philco PEX01A Bivolt Automático", "store": "amazon", "category": "geral", "price_text": "255,00", "old_price_text": "", "discount_pct": 0, "savings_text": "", "reference_label": "", "why_worth_it": "", "coupon": "", "voltage": "Bivolt", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0H7XG2F65?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7XG2F65.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:27.797886+00:00", "checked_at": "2026-12-26T05:54:27.797886+00:00"}, {"id": 271, "uid": "AMZ_B08C6GY6RV", "title": "MONDIAL Batedeira Prática Due, Preto, 400W, 220V - B-45-B", "store": "amazon", "category": "cozinha_casa", "price_text": "127,86", "old_price_text": "159,90", "discount_pct": 20, "savings_text": "32,04", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 32,04 abaixo do preço de referência anterior (R$ 159,90, -20%).", "coupon": "", "voltage": "220V", "requires_coupon": false, "summary": "Ajuda a agilizar massas, sucos e preparos culinários sem esforço (com 20% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B08C6GY6RV?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B08C6GY6RV.jpg", "is_featured": true, "published_at": "2026-12-26T05:54:24.057895+00:00", "checked_at": "2026-12-26T05:54:24.057895+00:00"}], "utensilios_fixos": [{"id": "panela-pressao-tramontina-vancouver-ml", "slug": "panela-pressao-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Panela de Pressão Tramontina Vancouver Effect 4,5 L", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_821083-MLA99502411020_112025-F.webp", "affiliate_url": "https://meli.la/2vVz6hr", "note": "80 kPa, a faixa mostrada no vídeo (não serve para fogão de indução)."}, {"id": "panela-pressao-tramontina-vancouver-amz", "slug": "panela-pressao-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Panela de Pressão Tramontina Vancouver Effect 4,5 L", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/81ubjq2DfxL._AC_AIweblab1392912,T4_FMavif_SF679,424_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B0CD4SCM33?tag=moleculanapan-20", "note": "80 kPa, a faixa mostrada no vídeo (não serve para fogão de indução)."}, {"id": "faca-chef-tramontina-premium-8-ml", "slug": "faca-chef-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Faca Carne/Chef Tramontina Premium 8\" (Cabo Branco)", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_617559-MLB90824151399_082025-F-faca-carne-8--chef-cabo-branco-tramontina-premium-acougueiro.webp", "affiliate_url": "https://meli.la/2T3u5jY", "note": "Pra deixar a cozinha equipada no dia a dia."}, {"id": "faca-chef-tramontina-century-8-amz", "slug": "faca-chef-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Faca Chef Tramontina Century 8\"", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/612CIm72+9L._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B00KQV7E0C?tag=moleculanapan-20", "note": "Pra deixar a cozinha equipada no dia a dia."}, {"id": "afiador-de-facas-ml", "slug": "afiador-de-facas", "video_slug": "", "video_title": "", "video_url": "", "title": "Afiador de Facas", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_963398-MLA118290926506_102026-F.webp", "affiliate_url": "https://meli.la/2XCUWSL", "note": "Mantém o fio das facas sempre pronto para o preparo."}, {"id": "afiador-de-facas-amz", "slug": "afiador-de-facas", "video_slug": "", "video_title": "", "video_url": "", "title": "Afiador de Facas", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/7193mHHMGPL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B076JKXCPZ?tag=moleculanapan-20", "note": "Mantém o fio das facas sempre pronto para o preparo."}, {"id": "frigideira-funda-tramontina-loreto-24-amz", "slug": "frigideira-tramontina-loreto", "video_slug": "", "video_title": "", "video_url": "", "title": "Frigideira Funda Tramontina Loreto 24 cm, 2,2 L", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81-I2CkTkvL._AC_SL1500_.jpg", "affiliate_url": "https://www.amazon.com.br/dp/B09Y7GM4KY?tag=moleculanapan-20", "note": "Boa para 1–2 cebolas sem amontoar."}]}</script>
+  <script id="storefront-data" type="application/json">{"meta": {"title": "Achados na Medida", "brand_kicker": "Uma curadoria do Molécula na Panela", "headline": "Poucos achados. Descontos de verdade.", "subtitle": "Comparamos preços antes de indicar. Se não valer a pena, não entra aqui.", "youtube_channel_url": "https://www.youtube.com/channel/UC6gCyRjOngVFDYHLt2j-wMA", "youtube_channel_handle": "@moleculanapanela", "whatsapp_group_url": "https://chat.whatsapp.com/Cl7BjCUdFMEDrPxcy7UUlo", "whatsapp_banner_text": "Receber novos achados pelo WhatsApp", "ttl_hours": 48, "max_active_offers": 30, "custom_domain": "achadosnamedida.com.br", "ga_measurement_id": "G-P6C4DRBYPW", "updated_at": "2026-12-27T19:51:46.462946+00:00"}, "ofertas": [{"id": 498, "uid": "AMZ_B07WGJ81VP", "title": "Pipoqueira Pop Bowl Mondial", "store": "amazon", "category": "cozinha_casa", "price": 173.47, "original_price": null, "price_text": "173,47", "old_price_text": "", "discount_pct": 0, "savings_value": 0.0, "savings_text": "", "reference_label": "", "why_worth_it": "", "rating": null, "review_count": null, "coupon": "", "voltage": "127V", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B07WGJ81VP?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B07WGJ81VP.jpg", "is_featured": true, "published_at": "2026-12-27T01:22:33.080924+00:00", "checked_at": "2026-12-27T01:22:33.080924+00:00"}, {"id": 467, "uid": "AMZ_B0HCRDWF9C", "title": "Toshiba Smart TV QLED FHD 50\" Polegadas com Processador HG Inteligência Toshiba AI e Áudio Potente multicanal", "store": "amazon", "category": "tech_geral", "price": 1899.05, "original_price": null, "price_text": "1.899,05", "old_price_text": "", "discount_pct": 0, "savings_value": 0.0, "savings_text": "", "reference_label": "", "why_worth_it": "Destacado simultaneamente em 2 canais de ofertas monitorados.", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0HCRDWF9C?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0HCRDWF9C.jpg", "is_featured": true, "published_at": "2026-12-27T01:21:46.477464+00:00", "checked_at": "2026-12-27T01:21:46.477464+00:00"}, {"id": 437, "uid": "AMZ_B0BTFCXSMS", "title": "Lava Louças 8 Serviços Brastemp Cinza", "store": "amazon", "category": "geral", "price": 1714.16, "original_price": null, "price_text": "1.714,16", "old_price_text": "", "discount_pct": 0, "savings_value": 0.0, "savings_text": "", "reference_label": "", "why_worth_it": "", "rating": null, "review_count": null, "coupon": "", "voltage": "127V", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0BTFCXSMS?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0BTFCXSMS.jpg", "is_featured": false, "published_at": "2026-12-27T01:19:50.745872+00:00", "checked_at": "2026-12-27T01:19:50.745872+00:00"}, {"id": 443, "uid": "AMZ_B0DPB69PT2", "title": "Molho Barbecue Sabor Defumado Hellmann's Profissional 1,01KG", "store": "amazon", "category": "geral", "price": 15.67, "original_price": null, "price_text": "15,67", "old_price_text": "", "discount_pct": 0, "savings_value": 0.0, "savings_text": "", "reference_label": "", "why_worth_it": "", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0DPB69PT2?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0DPB69PT2.jpg", "is_featured": false, "published_at": "2026-12-27T01:19:34.012578+00:00", "checked_at": "2026-12-27T01:19:34.012578+00:00"}, {"id": 503, "uid": "AMZ_B0BVZY7BM6", "title": "Pasta de Amendoim Proteica Dr. Peanut Avelã 600g Sem Açúcar", "store": "amazon", "category": "geral", "price": 38.0, "original_price": null, "price_text": "38,00", "old_price_text": "", "discount_pct": 0, "savings_value": 0.0, "savings_text": "", "reference_label": "", "why_worth_it": "", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0BVZY7BM6?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0BVZY7BM6.jpg", "is_featured": false, "published_at": "2026-12-27T01:19:08.914957+00:00", "checked_at": "2026-12-27T01:19:08.914957+00:00"}, {"id": 452, "uid": "AMZ_B0CD4SCM33", "title": "Panela de Pressão Tramontina 4,5L", "store": "amazon", "category": "cozinha_casa", "price": 156.95, "original_price": null, "price_text": "156,95", "old_price_text": "", "discount_pct": 0, "savings_value": 0.0, "savings_text": "", "reference_label": "", "why_worth_it": "", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Perfeita para equipar a cozinha com mais praticidade e durabilidade no preparo.", "affiliate_url": "https://www.amazon.com.br/dp/B0CD4SCM33?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CD4SCM33.jpg", "is_featured": true, "published_at": "2026-12-27T01:17:56.523026+00:00", "checked_at": "2026-12-27T01:17:56.523026+00:00"}, {"id": 497, "uid": "AMZ_B09LNTJ1X6", "title": "Ferro de Passar a Vapor Oster Aeroceramic Base Cerâmica 1400W", "store": "amazon", "category": "geral", "price": 77.0, "original_price": null, "price_text": "77,00", "old_price_text": "", "discount_pct": 0, "savings_value": 0.0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor ou igual ao menor preço histórico checado (R$ 77,00). Menor preço capturado no histórico local (90 dias): R$ 68,49.", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B09LNTJ1X6?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B09LNTJ1X6.jpg", "is_featured": true, "published_at": "2026-12-27T01:17:46.152530+00:00", "checked_at": "2026-12-27T01:17:46.152530+00:00"}, {"id": 265, "uid": "AMZ_B0H727BB3S", "title": "TCL Ar Condicionado Split Inverter TCL BreezeIN AI 12000 BTU/h Quente e Frio", "store": "amazon", "category": "geral", "price": 2318.37, "original_price": 2780.93, "price_text": "2.318,37", "old_price_text": "2.780,93", "discount_pct": 17, "savings_value": 462.56, "savings_text": "462,56", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 462,56 abaixo do preço de referência anterior (R$ 2.780,93, -17%).", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Excelente reforço de conforto e praticidade para manter a casa sempre agradável (com 21% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B0H727BB3S?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H727BB3S.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:38.495626+00:00", "checked_at": "2026-12-26T05:54:38.495626+00:00"}, {"id": 258, "uid": "AMZ_B0H7YX7WQJ", "title": "_Barato DO Dia!_", "store": "amazon", "category": "geral", "price": 3799.05, "original_price": 4066.09, "price_text": "3.799,05", "old_price_text": "4.066,09", "discount_pct": 7, "savings_value": 267.04, "savings_text": "267,04", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 267,04 abaixo do preço de referência anterior (R$ 4.066,09, -7%).", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0H7YX7WQJ?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7YX7WQJ.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:36.721430+00:00", "checked_at": "2026-12-26T05:54:36.721430+00:00"}, {"id": 270, "uid": "AMZ_B0GSC9H3NC", "title": "Geladeira Refrigerador HQ 230 Litros Duplex Defrost, Preto/Cinza", "store": "amazon", "category": "geral", "price": 1391.68, "original_price": 1749.0, "price_text": "1.391,68", "old_price_text": "1.749,00", "discount_pct": 20, "savings_value": 357.32, "savings_text": "357,32", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 357,32 abaixo do preço de referência anterior (R$ 1.749,00, -20%).", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0GSC9H3NC?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0GSC9H3NC.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:34.930825+00:00", "checked_at": "2026-12-26T05:54:34.930825+00:00"}, {"id": 260, "uid": "AMZ_B0FRHSY74T", "title": "Soundbar Samsung", "store": "amazon", "category": "geral", "price": 928.67, "original_price": 1006.65, "price_text": "928,67", "old_price_text": "1.006,65", "discount_pct": 8, "savings_value": 77.98, "savings_text": "77,98", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 77,98 abaixo do preço de referência anterior (R$ 1.006,65, -8%).", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Boa oportunidade para trocar de celular pagando bem abaixo do valor comum (com 8% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B0FRHSY74T?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FRHSY74T.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:33.128346+00:00", "checked_at": "2026-12-26T05:54:33.128346+00:00"}, {"id": 286, "uid": "AMZ_B0CZS2LGFD", "title": "Azeite de oliva extra virgem O-LIVE & Co 450ML", "store": "amazon", "category": "geral", "price": 26.5, "original_price": null, "price_text": "26,50", "old_price_text": "", "discount_pct": 0, "savings_value": 0.0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (2 registros).", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0CZS2LGFD?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0CZS2LGFD.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:31.378672+00:00", "checked_at": "2026-12-26T05:54:31.378672+00:00"}, {"id": 244, "uid": "AMZ_B0FR6N4WWH", "title": "Bundle Nintendo Switch + Super Mario Bros. Wonder + 3 Meses de Assinatura Nintendo Switch Online", "store": "amazon", "category": "geral", "price": 1599.0, "original_price": null, "price_text": "1.599,00", "old_price_text": "", "discount_pct": 0, "savings_value": 0.0, "savings_text": "", "reference_label": "", "why_worth_it": "Menor preço capturado no nosso histórico dos últimos 90 dias (3 registros).", "rating": null, "review_count": null, "coupon": "", "voltage": "", "requires_coupon": false, "summary": "Ótimo achado para garantir horas de diversão pagando bem menos.", "affiliate_url": "https://www.amazon.com.br/dp/B0FR6N4WWH?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0FR6N4WWH.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:29.591046+00:00", "checked_at": "2026-12-26T05:54:29.591046+00:00"}, {"id": 345, "uid": "AMZ_B0H7XG2F65", "title": "Extratora Portátil sem fio Philco Automático", "store": "amazon", "category": "geral", "price": 255.0, "original_price": null, "price_text": "255,00", "old_price_text": "", "discount_pct": 0, "savings_value": 0.0, "savings_text": "", "reference_label": "", "why_worth_it": "", "rating": null, "review_count": null, "coupon": "", "voltage": "Bivolt", "requires_coupon": false, "summary": "", "affiliate_url": "https://www.amazon.com.br/dp/B0H7XG2F65?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0H7XG2F65.jpg", "is_featured": false, "published_at": "2026-12-26T05:54:27.797886+00:00", "checked_at": "2026-12-26T05:54:27.797886+00:00"}, {"id": 271, "uid": "AMZ_B08C6GY6RV", "title": "Mondial Batedeira Prática Due, Preto, 400W - B", "store": "amazon", "category": "cozinha_casa", "price": 127.86, "original_price": 159.9, "price_text": "127,86", "old_price_text": "159,90", "discount_pct": 20, "savings_value": 32.04, "savings_text": "32,04", "reference_label": "Preço de referência informado na oferta", "why_worth_it": "R$ 32,04 abaixo do preço de referência anterior (R$ 159,90, -20%).", "rating": null, "review_count": null, "coupon": "", "voltage": "220V", "requires_coupon": false, "summary": "Ajuda a agilizar massas, sucos e preparos culinários sem esforço (com 20% de desconto).", "affiliate_url": "https://www.amazon.com.br/dp/B08C6GY6RV?tag=moleculanapan-20", "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B08C6GY6RV.jpg", "is_featured": true, "published_at": "2026-12-26T05:54:24.057895+00:00", "checked_at": "2026-12-26T05:54:24.057895+00:00"}], "utensilios_fixos": [{"id": "panela-pressao-tramontina-vancouver-ml", "slug": "panela-pressao-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Panela de Pressão Tramontina Vancouver Effect 4,5 L", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_821083-MLA99502411020_112025-F.webp", "affiliate_url": "https://meli.la/2vVz6hr", "note": "80 kPa, a faixa mostrada no vídeo (não serve para fogão de indução)."}, {"id": "panela-pressao-tramontina-vancouver-amz", "slug": "panela-pressao-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Panela de Pressão Tramontina Vancouver Effect 4,5 L", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/81ubjq2DfxL._AC_AIweblab1392912,T4_FMavif_SF679,424_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B0CD4SCM33?tag=moleculanapan-20", "note": "80 kPa, a faixa mostrada no vídeo (não serve para fogão de indução)."}, {"id": "faca-chef-tramontina-premium-8-ml", "slug": "faca-chef-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Faca Carne/Chef Tramontina Premium 8\" (Cabo Branco)", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_617559-MLB90824151399_082025-F-faca-carne-8--chef-cabo-branco-tramontina-premium-acougueiro.webp", "affiliate_url": "https://meli.la/2T3u5jY", "note": "Pra deixar a cozinha equipada no dia a dia."}, {"id": "faca-chef-tramontina-century-8-amz", "slug": "faca-chef-tramontina", "video_slug": "", "video_title": "", "video_url": "", "title": "Faca Chef Tramontina Century 8\"", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/612CIm72+9L._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B00KQV7E0C?tag=moleculanapan-20", "note": "Pra deixar a cozinha equipada no dia a dia."}, {"id": "afiador-de-facas-ml", "slug": "afiador-de-facas", "video_slug": "", "video_title": "", "video_url": "", "title": "Afiador de Facas", "category": "cozinha_casa", "store": "mercadolivre", "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_963398-MLA118290926506_102026-F.webp", "affiliate_url": "https://meli.la/2XCUWSL", "note": "Mantém o fio das facas sempre pronto para o preparo."}, {"id": "afiador-de-facas-amz", "slug": "afiador-de-facas", "video_slug": "", "video_title": "", "video_url": "", "title": "Afiador de Facas", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/I/7193mHHMGPL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock", "affiliate_url": "https://www.amazon.com.br/dp/B076JKXCPZ?tag=moleculanapan-20", "note": "Mantém o fio das facas sempre pronto para o preparo."}, {"id": "frigideira-funda-tramontina-loreto-24-amz", "slug": "frigideira-tramontina-loreto", "video_slug": "", "video_title": "", "video_url": "", "title": "Frigideira Funda Tramontina Loreto 24 cm, 2,2 L", "category": "cozinha_casa", "store": "amazon", "image_url": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81-I2CkTkvL._AC_SL1500_.jpg", "affiliate_url": "https://www.amazon.com.br/dp/B09Y7GM4KY?tag=moleculanapan-20", "note": "Boa para 1–2 cebolas sem amontoar."}]}</script>
   <script>
     const STORE_LABELS = {
       amazon: "Amazon",
@@ -990,10 +1205,12 @@
       shopee: "Ver na Shopee"
     };
     const STORE_UTENSIL_CTAS = {
-      amazon: "Ver na Amazon",
-      mercadolivre: "Ver no Mercado Livre",
-      shopee: "Ver na Shopee"
+      amazon: "Ver na Amazon →",
+      mercadolivre: "Ver no Mercado Livre →",
+      shopee: "Ver na Shopee →"
     };
+    const WA_GROUP_URL = "https://chat.whatsapp.com/Cl7BjCUdFMEDrPxcy7UUlo";
+    const SHARE_ICON_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>';
 
     let state = {
       tab: "ofertas",
@@ -1090,30 +1307,52 @@
       });
     }
 
-    function formatCheckedDate(iso) {
-      if (!iso) return "";
+    function getFreshnessIndicator(iso) {
+      if (!iso) return "✓ Preço verificado";
       const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return "";
-      return "Checado em " + d.toLocaleString("pt-BR", {
-        day: "2-digit",
-        month: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
+      if (Number.isNaN(d.getTime())) return "✓ Preço verificado";
+      const diffHours = (Date.now() - d.getTime()) / 3600000;
+      if (diffHours >= 0 && diffHours < 12) return "Atualizado hoje";
+      return "✓ Preço verificado";
     }
 
-    function formatRelativeChecked(iso) {
-      if (!iso) return "";
-      const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return "";
-      const diffMs = Date.now() - d.getTime();
-      if (diffMs < 0) return formatCheckedDate(iso);
-      const mins = Math.floor(diffMs / 60000);
-      if (mins < 60) return mins <= 1 ? "Checado agora" : `Checado há ${mins} min`;
-      const hours = Math.floor(mins / 60);
-      if (hours < 24) return `Checado há ${hours}h`;
-      if (hours < 48) return "Checado ontem";
-      return formatCheckedDate(iso);
+    function formatSocialProof(item) {
+      const rating = Number(item.rating || 0);
+      if (!Number.isFinite(rating) || rating < 1) return "";
+      const ratingStr = rating.toFixed(1).replace(".", ",");
+      const count = Number(item.review_count || 0);
+      let countStr = "";
+      if (Number.isFinite(count) && count >= 1000) {
+        countStr = ` • ${(count / 1000).toFixed(1).replace(".", ",").replace(",0", "")} mil avaliações`;
+      } else if (Number.isFinite(count) && count > 0) {
+        countStr = ` • ${count} avaliações`;
+      }
+      return `<div class="social-proof"><span class="star">★</span><span>${ratingStr}${countStr}</span></div>`;
+    }
+
+    function pickDealHighlightText(item) {
+      const summary = String(item.summary || "").trim();
+      if (summary) return summary;
+      const why = String(item.why_worth_it || "").trim();
+      if (!why) return "";
+      // Remove sentenças que repetem "R$ XX abaixo do preço de referência anterior (R$ YY, -ZZ%)"
+      const filtered = why
+        .split(/(?<=[.!])\s+/)
+        .filter((s) => s && !/abaixo do pre[çc]o de refer[êe]ncia/i.test(s));
+      if (filtered.length > 0) return filtered.join(" ");
+      return "Desconto real verificado abaixo do preço de referência.";
+    }
+
+    function renderMidGridWaBanner() {
+      if (!WA_GROUP_URL) return "";
+      return `
+        <div class="wa-mid-banner" role="region" aria-label="Grupo do WhatsApp">
+          <div>
+            <h3>Receba os achados antes de esgotar</h3>
+            <p>Só 3 a 5 ofertas reais por dia no WhatsApp — zero spam.</p>
+          </div>
+          <a class="wa-mid-btn" href="${WA_GROUP_URL}" target="_blank" rel="noopener noreferrer" data-wa-loc="mid_grid_banner">Entrar no grupo grátis →</a>
+        </div>`;
     }
 
     function buildPriceBlock(item) {
@@ -1175,7 +1414,7 @@
     function renderOfferCard(item, sectionName, eager) {
       const store = String(item.store || "amazon").toLowerCase();
       const storeLabel = STORE_LABELS[store] || store.toUpperCase();
-      const ctaLabel = STORE_CTAS[store] || `Ver oferta em ${storeLabel}`;
+      const ctaBase = STORE_CTAS[store] || `Ver oferta em ${storeLabel}`;
       const title = esc(item.title || "Oferta selecionada");
       const imgUrl = safeImg(item.image_url);
       const affUrl = safeUrl(item.affiliate_url);
@@ -1186,21 +1425,25 @@
       const pct = (curVal && oldVal && oldVal > curVal && Number(item.discount_pct || 0) > 0)
         ? Number(item.discount_pct)
         : 0;
-      const checkedLabel = formatRelativeChecked(item.checked_at || item.published_at);
+      const freshnessLabel = getFreshnessIndicator(item.checked_at || item.published_at);
+      const socialHtml = formatSocialProof(item);
       const whyText = esc(item.why_worth_it || "");
       const itemId = esc(item.uid || item.id || "");
       const fetchPrio = eager ? ' fetchpriority="high"' : "";
 
       const media = imgUrl
-        ? `<img src="${esc(imgUrl)}" alt="${title}" width="220" height="220" loading="${eager ? "eager" : "lazy"}" decoding="async"${fetchPrio} onerror="this.parentElement.innerHTML='<div class=img-placeholder>Sem imagem</div>'">`
+        ? `<img src="${esc(imgUrl)}" alt="${title}" width="240" height="240" loading="${eager ? "eager" : "lazy"}" decoding="async"${fetchPrio} onerror="this.parentElement.innerHTML='<div class=img-placeholder>Sem imagem</div>'">`
         : `<div class="img-placeholder">Sem imagem</div>`;
 
-      const offBadge = pct > 0 ? `<span class="badge badge-off">-${pct}%</span>` : "";
+      const offCornerBadge = pct > 0 ? `<span class="badge-off-corner">-${pct}%</span>` : "";
+      const shareFabHtml = affUrl
+        ? `<button type="button" class="card-share-fab share-btn" data-title="${title}" data-url="${esc(affUrl)}" aria-label="Compartilhar oferta">${SHARE_ICON_SVG}</button>`
+        : "";
       const voltageBadge = item.voltage ? `<span class="badge" style="background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;">⚡ ${esc(item.voltage)}</span>` : "";
       const rescueBadge = item.requires_coupon ? `<span class="badge" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">Depende de cupom</span>` : "";
       const couponHtml = coupon
         ? `<div class="coupon-box">
-             <span>Cupom: <span class="coupon-code">${esc(coupon)}</span></span>
+             <span>🎟️ <span class="coupon-code">${esc(coupon)}</span></span>
              <button type="button" class="copy-coupon-btn" data-coupon="${esc(coupon)}">Copiar</button>
            </div>`
         : "";
@@ -1210,40 +1453,37 @@
              <p>${whyText}</p>
            </details>`
         : "";
-      const effectiveCtaLabel = coupon ? `Copiar cupom e ${ctaLabel.toLowerCase()}` : ctaLabel;
+      const effectiveCtaLabel = coupon ? `Copiar cupom e ir →` : `${ctaBase} →`;
       const couponAttr = coupon ? ` data-auto-coupon="${esc(coupon)}"` : "";
       const ctaHtml = affUrl
         ? `<a class="cta-btn" href="${esc(affUrl)}" target="_blank" rel="nofollow sponsored noopener" data-item-id="${itemId}" data-store="${esc(store)}" data-title="${title}" data-section="${esc(sectionName)}" data-price="${curVal || 0}"${couponAttr}>${esc(effectiveCtaLabel)}</a>`
         : `<span class="cta-btn disabled">Link em breve</span>`;
-      const footerLeft = (whyText || pct > 0)
-        ? `<span class="verified-pill">✓ Preço verificado</span>`
-        : `<span>Loja oficial</span>`;
 
       return `
         <article class="card" data-track-item="${itemId}" data-track-title="${title}" data-track-store="${esc(store)}" data-track-section="${esc(sectionName)}" data-track-price="${curVal || 0}" data-track-discount="${pct}">
           <div class="card-top">
-            <div class="card-img-wrap">${media}</div>
+            <div class="card-img-wrap">
+              ${offCornerBadge}
+              ${shareFabHtml}
+              ${media}
+            </div>
             <div class="card-info">
-              <div class="badges">
-                ${offBadge}
+              <div class="card-meta-line">
                 <span class="badge badge-${esc(store)}">${esc(storeLabel)}</span>
                 ${voltageBadge}
                 ${rescueBadge}
+                <span class="verified-pill">${esc(freshnessLabel)}</span>
               </div>
               <h3 class="card-title">${title}</h3>
+              ${socialHtml}
               ${note ? `<p class="card-note">${note}</p>` : ""}
               ${buildPriceBlock(item)}
-              ${checkedLabel ? `<span class="checked-at">${esc(checkedLabel)}</span>` : ""}
             </div>
           </div>
           ${couponHtml}
           ${whyHtml}
           <div class="card-footer">
             ${ctaHtml}
-            <div class="card-actions-row">
-              ${footerLeft}
-              ${affUrl ? `<button type="button" class="share-btn" data-title="${title}" data-url="${esc(affUrl)}">Compartilhar</button>` : ""}
-            </div>
           </div>
         </article>`;
     }
@@ -1268,7 +1508,7 @@
     function renderDealOfDayCard(item) {
       const store = String(item.store || "amazon").toLowerCase();
       const storeLabel = STORE_LABELS[store] || store.toUpperCase();
-      const ctaLabel = STORE_CTAS[store] || `Ver oferta em ${storeLabel}`;
+      const ctaBase = STORE_CTAS[store] || `Ver oferta em ${storeLabel}`;
       const title = esc(item.title || "Oferta selecionada");
       const imgUrl = safeImg(item.image_url);
       const affUrl = safeUrl(item.affiliate_url);
@@ -1278,36 +1518,42 @@
       const pct = (curVal && oldVal && oldVal > curVal && Number(item.discount_pct || 0) > 0)
         ? Number(item.discount_pct)
         : 0;
-      const checkedLabel = formatRelativeChecked(item.checked_at || item.published_at);
-      const whyText = esc(item.why_worth_it || item.summary || "");
+      const freshnessLabel = getFreshnessIndicator(item.checked_at || item.published_at);
+      const socialHtml = formatSocialProof(item);
+      const highlightText = esc(pickDealHighlightText(item));
       const itemId = esc(item.uid || item.id || "");
       const media = imgUrl
-        ? `<img src="${esc(imgUrl)}" alt="${title}" width="260" height="260" loading="eager" fetchpriority="high" decoding="async">`
+        ? `<img src="${esc(imgUrl)}" alt="${title}" width="300" height="240" loading="eager" fetchpriority="high" decoding="async">`
         : `<div class="img-placeholder">Sem imagem</div>`;
       const offBadge = pct > 0 ? `<span class="badge badge-off">-${pct}%</span>` : "";
       const couponHtml = coupon
         ? `<div class="coupon-box">
-             <span>Cupom: <span class="coupon-code">${esc(coupon)}</span></span>
+             <span>🎟️ <span class="coupon-code">${esc(coupon)}</span></span>
              <button type="button" class="copy-coupon-btn" data-coupon="${esc(coupon)}">Copiar</button>
            </div>`
         : "";
-      const effectiveCtaLabel = coupon ? `Copiar cupom e ${ctaLabel.toLowerCase()}` : ctaLabel;
+      const defaultCta = pct > 0 ? `Pegar desconto (-${pct}%) →` : `${ctaBase} →`;
+      const effectiveCtaLabel = coupon ? `Copiar cupom e ${defaultCta.toLowerCase()}` : defaultCta;
       const couponAttr = coupon ? ` data-auto-coupon="${esc(coupon)}"` : "";
       const ctaHtml = affUrl
         ? `<a class="cta-btn" href="${esc(affUrl)}" target="_blank" rel="nofollow sponsored noopener" data-item-id="${itemId}" data-store="${esc(store)}" data-title="${title}" data-section="achado_do_dia" data-price="${curVal || 0}"${couponAttr}>${esc(effectiveCtaLabel)}</a>`
         : `<span class="cta-btn disabled">Link em breve</span>`;
       return `
         <article class="deal-hero-card" data-track-item="${itemId}" data-track-title="${title}" data-track-store="${esc(store)}" data-track-section="achado_do_dia" data-track-price="${curVal || 0}" data-track-discount="${pct}">
-          <div class="deal-hero-img">${media}</div>
+          <div class="deal-hero-img">
+            ${affUrl ? `<button type="button" class="card-share-fab share-btn" data-title="${title}" data-url="${esc(affUrl)}" aria-label="Compartilhar oferta">${SHARE_ICON_SVG}</button>` : ""}
+            ${media}
+          </div>
           <div class="deal-hero-body">
             <span class="deal-hero-kicker">🔥 Achado do Dia</span>
-            <div class="badges">
+            <div class="card-meta-line">
               ${offBadge}
               <span class="badge badge-${esc(store)}">${esc(storeLabel)}</span>
-              ${checkedLabel ? `<span class="checked-at">${esc(checkedLabel)}</span>` : ""}
+              <span class="verified-pill">${esc(freshnessLabel)}</span>
             </div>
             <h2 class="deal-hero-title">${title}</h2>
-            ${whyText ? `<p class="deal-hero-why">${whyText}</p>` : ""}
+            ${socialHtml}
+            ${highlightText ? `<p class="deal-hero-why">${highlightText}</p>` : ""}
             ${buildPriceBlock(item)}
             ${couponHtml}
             ${ctaHtml}
@@ -1330,7 +1576,7 @@
 
       const ctaButtons = grp.links.map((l, idx) => {
         const url = safeUrl(l.affiliate_url);
-        const label = STORE_UTENSIL_CTAS[l.store] || `Ver em ${STORE_LABELS[l.store] || l.store}`;
+        const label = STORE_UTENSIL_CTAS[l.store] || `Ver em ${STORE_LABELS[l.store] || l.store} →`;
         const secClass = idx > 0 ? " cta-secondary" : "";
         return url
           ? `<a class="cta-btn${secClass}" href="${esc(url)}" target="_blank" rel="nofollow sponsored noopener" data-item-id="${esc(l.id || slug)}" data-store="${esc(l.store)}" data-title="${title}" data-section="${esc(sectionName)}" data-price="0">${esc(label)}</a>`
@@ -1339,17 +1585,22 @@
 
       const shareUrl = `${window.location.origin}${window.location.pathname}?item=${encodeURIComponent(grp.slug || "")}`;
       const cls = highlighted ? "card is-highlighted" : "card";
+      const epLabel = grp.video_title ? esc(grp.video_title) : "";
+      const epBadgeHtml = epLabel ? `<span class="badge badge-fixed">🎬 ${epLabel}</span>` : `<span class="badge badge-fixed">🎬 Dos vídeos</span>`;
       const videoLinkHtml = (grp.video_title && safeUrl(grp.video_url))
-        ? `<a class="video-ref-link" href="${esc(safeUrl(grp.video_url))}" target="_blank" rel="noopener noreferrer">🎬 No vídeo: ${esc(grp.video_title)}</a>`
-        : (grp.video_title ? `<span class="video-ref-link">🎬 No vídeo: ${esc(grp.video_title)}</span>` : "");
+        ? `<a class="video-ref-link" href="${esc(safeUrl(grp.video_url))}" target="_blank" rel="noopener noreferrer">▶ Assistir episódio →</a>`
+        : "";
 
       return `
         <article class="${cls}" id="item-${slug}" data-track-item="${slug}" data-track-title="${title}" data-track-store="${esc((grp.links[0] || {}).store || "amazon")}" data-track-section="${esc(sectionName)}" data-track-price="0" data-track-discount="0">
           <div class="card-top">
-            <div class="card-img-wrap">${media}</div>
+            <div class="card-img-wrap">
+              <button type="button" class="card-share-fab share-btn" data-title="${title}" data-url="${esc(shareUrl)}" aria-label="Copiar link do utensílio">${SHARE_ICON_SVG}</button>
+              ${media}
+            </div>
             <div class="card-info">
               <div class="badges">
-                <span class="badge badge-fixed">🎬 Recomendado nos vídeos</span>
+                ${epBadgeHtml}
                 ${storeBadges}
               </div>
               <h3 class="card-title">${title}</h3>
@@ -1359,10 +1610,6 @@
           </div>
           <div class="card-footer">
             ${ctaButtons}
-            <div class="card-actions-row">
-              <span>Link direto do canal</span>
-              <button type="button" class="share-btn" data-title="${title}" data-url="${esc(shareUrl)}">Copiar link</button>
-            </div>
           </div>
         </article>`;
     }
@@ -1387,6 +1634,7 @@
     }
 
     function renderStoreChips(itemsForCounts) {
+      const row = document.getElementById("storeFilterRow");
       const container = document.getElementById("storeChips");
       const storeCounts = {};
       itemsForCounts.forEach((item) => {
@@ -1397,12 +1645,12 @@
       if (state.store !== "all" && !availableStores.includes(state.store)) {
         state.store = "all";
       }
-      if (availableStores.length <= 1) {
-        container.innerHTML = availableStores.length === 1
-          ? `<button type="button" class="store-chip active" data-store="all">${esc(STORE_LABELS[availableStores[0]] || availableStores[0])} (${storeCounts[availableStores[0]]})</button>`
-          : "";
+      if (availableStores.length < 2) {
+        container.innerHTML = "";
+        if (row) row.classList.add("is-hidden");
         return;
       }
+      if (row) row.classList.remove("is-hidden");
       let html = `<button type="button" class="store-chip${state.store === "all" ? " active" : ""}" data-store="all">Todas (${itemsForCounts.length})</button>`;
       ["amazon", "mercadolivre", "shopee"].forEach((s) => {
         if (!storeCounts[s]) return;
@@ -1468,11 +1716,25 @@
       });
     }
 
+    function setActiveTab(tabName) {
+      state.tab = tabName;
+      state.focusItem = "";
+      state.focusVideo = "";
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".nav-tab-link").forEach((b) => {
+        b.classList.toggle("active", b.dataset.navTab === tabName);
+      });
+      render();
+    }
+
     function render() {
       const q = state.query.trim().toLowerCase();
       const searchHint = document.getElementById("searchHint");
       const focusBanner = document.getElementById("focusBannerSlot");
       const dealSec = document.getElementById("dealOfDaySection");
+      const videoUtensilsSec = document.getElementById("videoUtensilsSection");
       const kitchenSec = document.getElementById("kitchenHighlightSection");
       const mainHeader = document.getElementById("mainListHeader");
       const grid = document.getElementById("cardsGrid");
@@ -1483,6 +1745,7 @@
 
       focusBanner.innerHTML = "";
       if (dealSec) dealSec.innerHTML = "";
+      if (videoUtensilsSec) videoUtensilsSec.innerHTML = "";
       kitchenSec.innerHTML = "";
       mainHeader.innerHTML = "";
 
@@ -1585,12 +1848,29 @@
         state.store === "all" ? baseOffers : baseOffers.filter((o) => o.store === state.store)
       );
 
-      // Na Home ("ofertas" sem filtro), destaca "Achado do Dia" + "Achados para a sua cozinha"
+      // Na Home ("ofertas" sem filtro), destaca "Achado do Dia", "Utensílios dos vídeos do canal" e "Achados para a sua cozinha"
       if (state.tab === "ofertas" && state.store === "all" && !state.onlyCoupon && state.maxPrice === null && visibleOffers.length > 0) {
         const dealOfDay = pickDealOfDay(visibleOffers);
         if (dealOfDay && dealSec) {
           dealSec.innerHTML = renderDealOfDayCard(dealOfDay);
           visibleOffers = visibleOffers.filter((o) => o.id !== dealOfDay.id);
+        }
+
+        const utensilGroups = groupUtensilios(state.utensilios);
+        if (videoUtensilsSec && utensilGroups.length > 0) {
+          const utensilCardsHtml = utensilGroups
+            .map((grp, idx) => renderFixedGroupCard(grp, "utensilio_home", false, !dealOfDay && idx === 0))
+            .join("");
+          videoUtensilsSec.innerHTML = `
+            <div class="section-header${dealOfDay ? "" : " first"}">
+              <h2 class="section-title">Utensílios dos vídeos do canal</h2>
+              <button type="button" class="section-link-btn" id="viewAllUtensilsBtn">Ver todos →</button>
+            </div>
+            <div class="utensils-carousel">${utensilCardsHtml}</div>`;
+          const viewAllBtn = document.getElementById("viewAllUtensilsBtn");
+          if (viewAllBtn) {
+            viewAllBtn.addEventListener("click", () => setActiveTab("utensilios"));
+          }
         }
 
         const kitchenOffers = [...visibleOffers]
@@ -1601,16 +1881,9 @@
         const highlightIds = new Set(kitchenOffers.map((o) => o.id));
         const kitchenCards = kitchenOffers.map((o, idx) => renderOfferCard(o, "destaque_cozinha", !dealOfDay && idx === 0));
 
-        if (kitchenCards.length < 2 && state.utensilios.length > 0) {
-          const extraUtensils = groupUtensilios(state.utensilios).slice(0, 3 - kitchenCards.length);
-          extraUtensils.forEach((grp, idx) => {
-            kitchenCards.push(renderFixedGroupCard(grp, "destaque_cozinha_video", false, !dealOfDay && kitchenCards.length === 0 && idx === 0));
-          });
-        }
-
         if (kitchenCards.length > 0) {
           kitchenSec.innerHTML = `
-            <div class="section-header${dealOfDay ? "" : " first"}">
+            <div class="section-header">
               <h2 class="section-title">Achados para a sua cozinha</h2>
               <span class="section-sub">Seleção do canal</span>
             </div>
@@ -1632,9 +1905,18 @@
           </div>`;
       }
 
-      grid.innerHTML = visibleOffers.length
-        ? visibleOffers.map((item, idx) => renderOfferCard(item, "oferta", !kitchenSec.innerHTML && !(dealSec && dealSec.innerHTML) && idx === 0)).join("")
-        : `<div class="empty"><h3>Nenhuma oferta ativa aqui agora</h3><p>Confira a aba Dos vídeos ou volte mais tarde.</p></div>`;
+      if (visibleOffers.length) {
+        const firstEager = !kitchenSec.innerHTML && !(dealSec && dealSec.innerHTML);
+        const cardHtmlList = visibleOffers.map((item, idx) => renderOfferCard(item, "oferta", firstEager && idx === 0));
+        const bannerHtml = renderMidGridWaBanner();
+        if (bannerHtml && cardHtmlList.length >= 4) {
+          const insertAt = cardHtmlList.length >= 6 ? 6 : 3;
+          cardHtmlList.splice(insertAt, 0, bannerHtml);
+        }
+        grid.innerHTML = cardHtmlList.join("");
+      } else {
+        grid.innerHTML = `<div class="empty"><h3>Nenhuma oferta ativa aqui agora</h3><p>Confira a aba Dos vídeos ou volte mais tarde.</p></div>`;
+      }
       attachViewObserver();
     }
 
@@ -1648,8 +1930,6 @@
       if (qParam) {
         state.query = qParam;
         document.getElementById("searchInput").value = qParam;
-        document.getElementById("filtersDrawer").classList.add("open");
-        document.getElementById("filterToggleBtn").setAttribute("aria-expanded", "true");
       }
       if (itemParam || videoParam || tabParam === "utensilios" || tabParam === "videos") {
         state.tab = "utensilios";
@@ -1661,6 +1941,9 @@
 
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === state.tab);
+      });
+      document.querySelectorAll(".nav-tab-link").forEach((b) => {
+        b.classList.toggle("active", b.dataset.navTab === state.tab);
       });
     }
 
@@ -1683,21 +1966,26 @@
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".nav-tab-link").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.tab = btn.dataset.tab;
-        state.focusItem = "";
-        state.focusVideo = "";
-        render();
+        setActiveTab(btn.dataset.navTab);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
-    document.getElementById("filterToggleBtn").addEventListener("click", (e) => {
-      const drawer = document.getElementById("filtersDrawer");
-      const open = drawer.classList.toggle("open");
-      e.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+    const navSearchBtn = document.getElementById("navSearchFocusBtn");
+    if (navSearchBtn) {
+      navSearchBtn.addEventListener("click", () => {
+        const inp = document.getElementById("searchInput");
+        if (inp) {
+          inp.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => inp.focus(), 250);
+        }
+      });
+    }
 
     document.getElementById("sortSelect").addEventListener("change", (e) => {
       state.sort = e.target.value;
@@ -1807,9 +2095,7 @@
           } catch (_) {}
         }
         await copyText(url);
-        const original = shareBtn.textContent;
-        shareBtn.textContent = "Copiado!";
-        setTimeout(() => { shareBtn.textContent = original; }, 1800);
+        showStorefrontToast("Link copiado!");
       }
     });
 
