@@ -12,7 +12,7 @@
     "max_active_offers": 30,
     "custom_domain": "achadosnamedida.com.br",
     "ga_measurement_id": "G-P6C4DRBYPW",
-    "updated_at": "2026-12-29T14:07:29.714686+00:00"
+    "updated_at": "2026-12-29T14:27:54.801765+00:00"
   },
   "ofertas": [
     {
@@ -560,7 +560,7 @@
       "uid": "AMZ_B07G56XF47",
       "title": "Aparador de Pelos Super Groom 06 Mondial 6W",
       "store": "amazon",
-      "category": "cozinha_casa",
+      "category": "geral",
       "price": 76.0,
       "original_price": null,
       "price_text": "76,00",
