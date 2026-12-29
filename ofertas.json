@@ -12,7 +12,7 @@
     "max_active_offers": 30,
     "custom_domain": "achadosnamedida.com.br",
     "ga_measurement_id": "G-P6C4DRBYPW",
-    "updated_at": "2026-12-29T15:19:06.360308+00:00"
+    "updated_at": "2026-12-29T15:24:06.112711+00:00"
   },
   "ofertas": [
     {
@@ -718,33 +718,6 @@
       "checked_at": "2026-12-27T20:05:39.304374+00:00"
     },
     {
-      "id": 392,
-      "uid": "AMZ_B0HMJPL9YD",
-      "title": "Café Três Corações Tradicional Moído Kit 20 Pacotes 250g",
-      "store": "amazon",
-      "category": "cozinha_casa",
-      "price": 190.34,
-      "original_price": 475.0,
-      "price_text": "190,34",
-      "old_price_text": "475,00",
-      "discount_pct": 60,
-      "savings_value": 284.66,
-      "savings_text": "284,66",
-      "reference_label": "Preço de referência informado na oferta",
-      "why_worth_it": "R$ 284,66 abaixo do preço de referência anterior (R$ 475,00, -60%).",
-      "rating": null,
-      "review_count": null,
-      "coupon": "",
-      "voltage": "",
-      "requires_coupon": false,
-      "summary": "Ótima pedida para deixar o café e bebidas quentes prontos em minutos (com 60% de desconto).",
-      "affiliate_url": "https://www.amazon.com.br/dp/B0HMJPL9YD?tag=moleculanapan-20",
-      "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0HMJPL9YD.jpg",
-      "is_featured": true,
-      "published_at": "2026-12-27T20:05:29.205160+00:00",
-      "checked_at": "2026-12-27T20:05:29.205160+00:00"
-    },
-    {
       "id": 504,
       "uid": "AMZ_B008R7SRXU",
       "title": "Forma Tramontina 26 CM",
@@ -824,6 +797,33 @@
       "is_featured": true,
       "published_at": "2026-12-27T20:04:13.749611+00:00",
       "checked_at": "2026-12-27T20:04:13.749611+00:00"
+    },
+    {
+      "id": 462,
+      "uid": "AMZ_B0F2B7N2NM",
+      "title": "soundcore P41i da Anker, Fone de Ouvido Bluetooth, 192h de Reprodução, Anc | com Powerbank (Cabo USB-C Integrado), Som Imersivo, Chamadas Cl",
+      "store": "amazon",
+      "category": "tech_geral",
+      "price": 331.54,
+      "original_price": null,
+      "price_text": "331,54",
+      "old_price_text": "",
+      "discount_pct": 0,
+      "savings_value": 0.0,
+      "savings_text": "",
+      "reference_label": "",
+      "why_worth_it": "",
+      "rating": null,
+      "review_count": null,
+      "coupon": "",
+      "voltage": "",
+      "requires_coupon": false,
+      "summary": "Som de qualidade com ótimo custo-benefício para trabalho, treino ou lazer.",
+      "affiliate_url": "https://www.amazon.com.br/dp/B0F2B7N2NM?tag=moleculanapan-20",
+      "image_url": "https://kyoiknjuuzpfvswhzvij.supabase.co/storage/v1/object/public/offer-thumbs/AMZ_B0F2B7N2NM.jpg",
+      "is_featured": true,
+      "published_at": "2026-12-27T20:04:04.817136+00:00",
+      "checked_at": "2026-12-27T20:04:04.817136+00:00"
     }
   ],
   "utensilios_fixos": [
