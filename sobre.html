@@ -7,12 +7,37 @@
   <meta name="description" content="Conheça a curadoria do Achados na Medida, ligada ao canal Molécula na Panela (@moleculanapanela), e entenda como verificamos preços e links de afiliados.">
   <meta name="theme-color" content="#FAF8F5">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C2410C'/%3E%3Cpath d='M20 42h24v4H20zm2-6h20c0-8-4-14-10-14s-10 6-10 14zm8-17h4v3h-4z' fill='%23FAF8F5'/%3E%3C/svg%3E">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P6C4DRBYPW"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-P6C4DRBYPW');
+    (function(){
+      var key = 'anm_ignore_ga';
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        var flag = qs.get('sou_eu');
+        if (flag === '1') { localStorage.setItem(key, '1'); }
+        else if (flag === '0') { localStorage.removeItem(key); }
+        if (flag !== null) {
+          qs.delete('sou_eu');
+          var q = qs.toString();
+          window.history.replaceState({}, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
+        }
+      } catch (_) {}
+      var ignore = false;
+      try { ignore = localStorage.getItem(key) === '1'; } catch (_) {}
+      var host = window.location.hostname || '';
+      var path = window.location.pathname || '';
+      if (ignore || host === 'achados-admin.onrender.com' || path.indexOf('/site/') === 0) {
+        window['ga-disable-G-P6C4DRBYPW'] = true;
+        return;
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){window.dataLayer.push(arguments);};
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-P6C4DRBYPW');
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-P6C4DRBYPW';
+      document.head.appendChild(s);
+    })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
